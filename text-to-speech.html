@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Text to Speech – Bangla &amp; English | To Work BD</title>
+<meta name="description" content="Free text to speech in your browser. Type or paste Bangla or English text and listen. No sign up, no upload, fully private.">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#2f4fd8">
+<link rel="canonical" href="https://toworkbd.github.io/text-to-speech.html">
+<style>
+:root{--brand:#2f4fd8;--brand-dark:#2340b8;--bg:#f3f5fc;--card:#fff;--text:#1b2133;--muted:#5d6784;--line:#dfe4f4}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1426;--card:#171d35;--text:#e9ecf8;--muted:#9aa5c6;--line:#2a3354}}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Bengali","Kalpurush",sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+header{background:var(--brand);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px}
+header a{color:#fff;text-decoration:none;font-weight:700;font-size:18px}
+main{max-width:760px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:24px;margin:8px 0 4px}
+p.sub{margin:0 0 18px;color:var(--muted)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+textarea{width:100%;min-height:200px;resize:vertical;border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit;font-size:16px;background:transparent;color:inherit}
+textarea:focus,select:focus,button:focus-visible,input:focus-visible{outline:3px solid #9db0ff;outline-offset:1px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:14px 0}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
+select{width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit}
+input[type=range]{width:100%;accent-color:var(--brand)}
+.val{font-weight:400;color:var(--muted)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+button{border:0;border-radius:10px;padding:12px 20px;font:inherit;font-weight:700;cursor:pointer}
+.primary{background:var(--brand);color:#fff}
+.primary:hover{background:var(--brand-dark)}
+.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.ghost:hover{background:var(--bg)}
+.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin-top:6px}
+div.vt{margin:2px 0 14px}
+label.chk{display:flex;align-items:center;gap:8px;font-size:15px;margin:2px 0 12px;cursor:pointer}
+label.chk input{width:18px;height:18px;accent-color:var(--brand)}
+#dlbox{margin-top:12px;font-size:14px}
+#dlbox a{display:inline-block;margin:6px 8px 0 0;padding:10px 16px;border-radius:10px;background:var(--brand);color:#fff;text-decoration:none;font-weight:700}
+#dlbox audio{display:block;width:100%;margin-top:10px}
+#hint{margin-top:10px;font-size:13px;color:var(--muted)}
+#msg{margin-top:12px;font-size:14px;color:#c0392b;min-height:20px}
+.note{margin-top:22px;font-size:14px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}
+</style>
+</head>
+<body>
+<header><a href="https://toworkbd.github.io/">← To Work BD</a></header>
+<main>
+  <h1>🔊 Text to Speech</h1>
+  <p class="sub">লেখা টাইপ বা পেস্ট করুন, তারপর শুনুন। বাংলা ও English দুটোই চলবে।</p>
+
+  <div class="box">
+    <textarea id="text" placeholder="এখানে আপনার লেখা পেস্ট করুন…" aria-label="Text to read"></textarea>
+    <div class="meta"><span id="count">0 অক্ষর</span><span id="status"></span></div>
+
+    <div class="row">
+      <div>
+        <label for="voice">ভয়েস</label>
+        <select id="voice"></select>
+      </div>
+      <div>
+        <label for="rate">গতি <span class="val" id="rateV">0.9x</span></label>
+        <input id="rate" type="range" min="0.5" max="2" step="0.05" value="0.9">
+      </div>
+      <div>
+        <label for="pitch">পিচ <span class="val" id="pitchV">1.0</span></label>
+        <input id="pitch" type="range" min="0.5" max="2" step="0.1" value="1">
+      </div>
+    </div>
+
+    <div class="vt"><label for="vtype">কণ্ঠের ধরন</label>
+      <select id="vtype">
+        <option value="female">নারী কণ্ঠ</option>
+        <option value="male">পুরুষ কণ্ঠ</option>
+        <option value="child" selected>শিশুর কণ্ঠ (৫–৭ বছর)</option>
+      </select></div>
+
+    <div class="btns">
+      <button class="primary" id="play">▶ শুনুন</button>
+      <button class="ghost" id="pause">⏸ বিরতি</button>
+      <button class="ghost" id="stop">⏹ থামান</button>
+      <button class="ghost" id="clear">মুছুন</button>
+      <button class="primary" id="dl">⬇ অডিও ডাউনলোড</button>
+    </div>
+    <div id="hint" class="hint"></div>
+    <div id="dlbox" class="dlbox"></div>
+    <div id="msg" role="status"></div>
+  </div>
+
+  <p class="note">ডিফল্ট হিসেবে "অনলাইন বাংলা ভয়েস" ব্যবহার হয়, এতে ইন্টারনেট লাগে এবং লেখা Google-এর ভয়েস সার্ভারে যায়। ইন্টারনেট ছাড়া বা লেখা বাইরে না পাঠিয়ে শুনতে চাইলে তালিকা থেকে ডিভাইসের নিজস্ব ভয়েস বেছে নিন। Microsoft Edge-এ আসল নারী (Nabanita) ও পুরুষ (Pradeep) "Natural" বাংলা ভয়েস থাকে, সেগুলো সবচেয়ে পরিষ্কার।</p>
+</main>
+<footer>© 2026 To Work BD. All Rights Reserved.</footer>
+
+<script>
+(function(){
+  var synth = window.speechSynthesis;
+  var $ = function(id){return document.getElementById(id)};
+  var text=$('text'), voiceSel=$('voice'), rate=$('rate'), pitch=$('pitch'), msg=$('msg');
+  // One-click direct download: paste your Cloudflare Worker URL here (see worker.js). Leave '' to use the tab-recording method.
+  var PROXY='';
+  var ONLINE='__online';
+  var voices=[], queue=[], idx=0, running=false, userPicked=false, audio=null, mode='local';
+
+  var vtype=$('vtype');
+  // online voice: speed and pitch move together, so rate < 1 gives a deeper voice, > 1 a higher one
+  var TYPES={ female:{rate:1,pitch:1}, male:{rate:0.85,pitch:0.65}, child:{rate:1.3,pitch:1.9} };
+  function onlineRate(){ return +rate.value * TYPES[vtype.value].rate; }
+  function applyOnlineRate(a){
+    a.preservesPitch=false; a.webkitPreservesPitch=false; a.mozPreservesPitch=false; // faster playback = higher pitch
+    a.playbackRate=onlineRate();
+  }
+  function hasBangla(s){ return /[\u0980-\u09FF]/.test(s); }
+  function isBn(v){ return v && /^bn/i.test(v.lang); }
+
+  function score(v){
+    var n=v.name+' '+v.lang, sc=0;
+    if(isBn(v)) sc-=100;
+    if(/bn[-_]BD/i.test(v.lang)) sc-=20;
+    if(/natural|neural|online/i.test(n)) sc-=50;
+    if(/google/i.test(n)) sc-=10;
+    return sc;
+  }
+
+  function loadVoices(){
+    voices = synth ? synth.getVoices() : [];
+    var prev = voiceSel.value;
+    voiceSel.innerHTML = '';
+    var o=document.createElement('option');
+    o.value=ONLINE; o.textContent='বাংলা – অনলাইন ভয়েস (Google, ইন্টারনেট লাগবে)';
+    voiceSel.appendChild(o);
+    var sorted = voices.slice().sort(function(a,b){ return score(a)-score(b) || a.name.localeCompare(b.name); });
+    sorted.forEach(function(v){
+      var op=document.createElement('option');
+      op.value=v.name; op.textContent=v.name+' ('+v.lang+')';
+      voiceSel.appendChild(op);
+    });
+    if(userPicked && prev){ voiceSel.value = prev; }
+    else {
+      var bn = sorted.find(isBn);
+      // use a device Bangla voice only if it is a high-quality one; otherwise prefer the online voice
+      voiceSel.value = (bn && /natural|neural|online/i.test(bn.name)) ? bn.name : ONLINE;
+    }
+    showHint();
+  }
+  voiceSel.addEventListener('change',function(){ userPicked=true; showHint(); });
+  if(synth){ synth.onvoiceschanged = loadVoices; }
+  loadVoices();
+
+  function showHint(){
+    var h=$('hint');
+    if(voiceSel.value===ONLINE){
+      h.textContent='অনলাইন বাংলা ভয়েস: ইন্টারনেট দরকার, লেখা Google-এর ভয়েস সার্ভারে যায়।'+({female:'',male:' পুরুষ কণ্ঠ পিচ কমিয়ে বানানো হয়, তাই গতি একটু ধীর শোনাবে।',child:' শিশুর কণ্ঠে গতি একটু বেশি শোনাবে, গতি স্লাইডার দিয়ে কমাতে পারেন।'})[vtype.value];
+      return;
+    }
+    var v=voices.find(function(x){return x.name===voiceSel.value});
+    h.textContent = isBn(v) ? '' : '⚠ এই ভয়েসে বাংলা স্পষ্ট হবে না। উপরের তালিকা থেকে "বাংলা – অনলাইন ভয়েস" বেছে নিন।';
+  }
+
+  // Split into sentence-sized chunks
+  function chunk(s,max){
+    var parts = s.match(/[^।.!?\n]+[।.!?\n]*/g) || [s];
+    var out=[], cur='';
+    parts.forEach(function(p){
+      if((cur+p).length > max && cur){ out.push(cur); cur=p; } else cur+=p;
+    });
+    if(cur.trim()) out.push(cur);
+    // hard-split anything still too long
+    var final=[];
+    out.forEach(function(c){
+      c=c.trim();
+      while(c.length>max){
+        var cut=c.lastIndexOf(' ',max); if(cut<40) cut=max;
+        final.push(c.slice(0,cut)); c=c.slice(cut).trim();
+      }
+      if(c) final.push(c);
+    });
+    return final;
+  }
+
+  function status(){ $('status').textContent = running ? 'পড়া হচ্ছে '+(idx+1)+'/'+queue.length : ''; }
+
+  // ---------- online (Google) ----------
+  function failOnline(t){
+    var played=idx; running=false;
+    if(audio){ audio.onended=null; audio.onerror=null; audio.pause(); audio=null; }
+    status(); msg.textContent=t;
+    if(rec){
+      if(played>0){ finishRec(); $('dlbox').textContent='এ পর্যন্ত যা রেকর্ড হয়েছে তা দিয়ে ফাইল তৈরি হচ্ছে…'; }
+      else { rec.cancelled=true; if(rec.r.state==='recording') rec.r.stop(); $('dlbox').textContent=''; }
+    }
+  }
+  function nextOnline(){
+    if(!running || idx>=queue.length){ var done=running; running=false; audio=null; status(); if(done) finishRec(); return; }
+    var t=queue[idx], lang=hasBangla(t)?'bn':'en';
+    var url='https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl='+lang+'&q='+encodeURIComponent(t);
+    var a=new Audio(url); audio=a;
+    applyOnlineRate(a);
+    var wd=setTimeout(function(){ if(running && audio===a) failOnline('অনলাইন ভয়েস লোড হচ্ছে না। ইন্টারনেট দেখুন, অথবা Microsoft Edge ব্রাউজারে চেষ্টা করুন।'); },12000);
+    a.onplaying=function(){ clearTimeout(wd); };
+    a.onended=function(){ clearTimeout(wd); idx++; nextOnline(); };
+    a.onerror=function(){ clearTimeout(wd); if(running && audio===a) failOnline('অনলাইন ভয়েস চালানো যায়নি। ইন্টারনেট দেখুন, বা Microsoft Edge ব্রাউজারে চেষ্টা করুন।'); };
+    status();
+    var pr=a.play();
+    if(pr&&pr.catch) pr.catch(function(){ clearTimeout(wd); if(running && audio===a) failOnline('ব্রাউজার অডিও চালাতে দেয়নি। আবার চেষ্টা করুন।'); });
+  }
+
+  // ---------- local (device) ----------
+  function pickVoice(t){
+    var chosen = voices.find(function(v){return v.name===voiceSel.value});
+    if(hasBangla(t)){
+      if(isBn(chosen)) return chosen;
+      return voices.filter(isBn).sort(function(a,b){return score(a)-score(b)})[0] || chosen;
+    }
+    if(isBn(chosen)){
+      var en = voices.find(function(v){return /^en/i.test(v.lang)});
+      if(en) return en;
+    }
+    return chosen;
+  }
+  function nextLocal(){
+    if(!running || idx>=queue.length){ var done=running; running=false; status(); if(done) finishRec(); return; }
+    var u = new SpeechSynthesisUtterance(queue[idx]);
+    var v = pickVoice(queue[idx]);
+    if(v){ u.voice=v; u.lang=v.lang; } else u.lang = hasBangla(queue[idx]) ? 'bn-BD' : 'en-US';
+    u.rate=+rate.value; u.pitch=Math.min(2,Math.max(0.1,TYPES[vtype.value].pitch*(+pitch.value)));
+    u.onend=function(){ idx++; nextLocal(); };
+    u.onerror=function(e){ if(e.error!=='interrupted'&&e.error!=='canceled'){ msg.textContent='চালানো যায়নি: '+e.error; } running=false; };
+    status();
+    synth.speak(u);
+  }
+
+  function stopPlayback(){
+    running=false;
+    if(synth) synth.cancel();
+    if(audio){ audio.onended=null; audio.onerror=null; audio.pause(); audio=null; }
+    $('status').textContent='';
+  }
+  function stopAll(){
+    stopPlayback();
+    if(rec){ rec.cancelled=true; if(rec.r.state==='recording') rec.r.stop(); }
+    $('dlbox').textContent='';
+  }
+
+  // ---------- download (records this tab's audio) ----------
+  var rec=null;
+  function finishRec(){
+    setTimeout(function(){ if(rec && rec.r.state==='recording') rec.r.stop(); },800);
+  }
+  function toWav(buf){
+    var n=buf.length, ch=buf.numberOfChannels, sr=buf.sampleRate, i, c;
+    var data=new Float32Array(n);
+    for(c=0;c<ch;c++){ var d=buf.getChannelData(c); for(i=0;i<n;i++) data[i]+=d[i]/ch; }
+    var out=new DataView(new ArrayBuffer(44+n*2));
+    function w(o,t){ for(var k=0;k<t.length;k++) out.setUint8(o+k,t.charCodeAt(k)); }
+    w(0,'RIFF'); out.setUint32(4,36+n*2,true); w(8,'WAVE'); w(12,'fmt ');
+    out.setUint32(16,16,true); out.setUint16(20,1,true); out.setUint16(22,1,true);
+    out.setUint32(24,sr,true); out.setUint32(28,sr*2,true); out.setUint16(32,2,true); out.setUint16(34,16,true);
+    w(36,'data'); out.setUint32(40,n*2,true);
+    for(i=0;i<n;i++){ var v=Math.max(-1,Math.min(1,data[i])); out.setInt16(44+i*2, v<0?v*0x8000:v*0x7FFF, true); }
+    return new Blob([out],{type:'audio/wav'});
+  }
+  function addLink(box,blob,name,label){
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(blob); a.download=name; a.textContent=label; box.appendChild(a);
+  }
+  async function showResult(blob){
+    var box=$('dlbox'); box.textContent='';
+    var pl=document.createElement('audio'); pl.controls=true; pl.src=URL.createObjectURL(blob);
+    try{
+      var AC=window.AudioContext||window.webkitAudioContext, ac=new AC();
+      var buf=await ac.decodeAudioData(await blob.arrayBuffer());
+      addLink(box,toWav(buf),'text-to-speech.wav','⬇ WAV ডাউনলোড (সব জায়গায় চলে)');
+      ac.close();
+    }catch(e){ addLink(box,blob,'text-to-speech.webm','⬇ অডিও ডাউনলোড'); }  // fallback only if WAV conversion fails
+    box.appendChild(pl);
+  }
+
+  function saveBlob(blob,name){
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(blob); a.download=name;
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+  async function directDownload(s){
+    var box=$('dlbox'), parts=chunk(s,170), bufs=[], raws=[], total=0;
+    var AC=window.AudioContext||window.webkitAudioContext, ac=new AC();
+    box.textContent='অডিও তৈরি হচ্ছে… (০%)';
+    try{
+      for(var i=0;i<parts.length;i++){
+        var lang=hasBangla(parts[i])?'bn':'en';
+        var r=await fetch(PROXY+(PROXY.indexOf('?')<0?'?':'&')+'tl='+lang+'&q='+encodeURIComponent(parts[i]));
+        if(!r.ok) throw new Error('http '+r.status);
+        var ab=await r.arrayBuffer(); raws.push(ab.slice(0));
+        var b=await ac.decodeAudioData(ab); bufs.push(b); total+=b.length;
+        box.textContent='অডিও তৈরি হচ্ছে… ('+Math.round((i+1)*100/parts.length)+'%)';
+      }
+    }catch(e){
+      ac.close(); box.textContent='';
+      msg.textContent='অডিও তৈরি করা যায়নি ('+e.message+')। ইন্টারনেট ও Worker লিংক ঠিক আছে কিনা দেখুন।';
+      return;
+    }
+    var pr=onlineRate(), blob, name;
+    if(Math.abs(pr-1)<0.02){
+      blob=new Blob(raws,{type:'audio/mpeg'}); name='text-to-speech.mp3';
+    }else{
+      var all=ac.createBuffer(1,total,ac.sampleRate), off=0;
+      bufs.forEach(function(b){ all.getChannelData(0).set(b.getChannelData(0),off); off+=b.length; });
+      var oc=new OfflineAudioContext(1,Math.ceil(total/pr),ac.sampleRate);
+      var src=oc.createBufferSource(); src.buffer=all; src.playbackRate.value=pr;
+      src.connect(oc.destination); src.start();
+      blob=toWav(await oc.startRendering()); name='text-to-speech.wav';
+    }
+    ac.close();
+    box.textContent='';
+    addLink(box,blob,name,'⬇ আবার ডাউনলোড');
+    var pl=document.createElement('audio'); pl.controls=true; pl.src=URL.createObjectURL(blob); box.appendChild(pl);
+    saveBlob(blob,name);
+  }
+
+  $('dl').onclick=async function(){
+    msg.textContent=''; $('dlbox').textContent='';
+    var s=text.value.trim();
+    if(!s){ msg.textContent='আগে কিছু লিখুন।'; return; }
+    if(PROXY){ stopAll(); await directDownload(s); return; }
+    if(!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia || !window.MediaRecorder){
+      msg.textContent='এই ব্রাউজারে ডাউনলোড সুবিধা নেই। কম্পিউটারে Chrome বা Edge ব্যবহার করুন।'; return;
+    }
+    stopAll();
+    voiceSel.value=ONLINE; showHint();   // the online voice is the one that records reliably
+    var stream;
+    try{
+      stream=await navigator.mediaDevices.getDisplayMedia({video:true,audio:true,preferCurrentTab:true,selfBrowserSurface:'include',systemAudio:'exclude'});
+    }catch(e){ msg.textContent='অনুমতি দেওয়া হয়নি। আবার চেষ্টা করুন।'; return; }
+    var at=stream.getAudioTracks();
+    if(!at.length){
+      stream.getTracks().forEach(function(t){t.stop();});
+      msg.textContent='ট্যাবের অডিও শেয়ার হয়নি। আবার চাপুন, "এই ট্যাব" বেছে নিয়ে "Share tab audio" টিক দিন।'; return;
+    }
+    var mime=['audio/webm;codecs=opus','audio/webm'].find(function(m){return MediaRecorder.isTypeSupported(m);});
+    var r=new MediaRecorder(new MediaStream(at), mime?{mimeType:mime}:undefined), parts=[];
+    r.ondataavailable=function(e){ if(e.data && e.data.size) parts.push(e.data); };
+    rec={r:r,cancelled:false};
+    var mine=rec;
+    r.onstop=function(){
+      stream.getTracks().forEach(function(t){t.stop();});
+      if(rec===mine) rec=null;
+      if(!mine.cancelled && parts.length){ stopPlayback(); showResult(new Blob(parts,{type:r.mimeType||'audio/webm'})); }
+    };
+    at[0].addEventListener('ended',function(){ if(r.state==='recording') r.stop(); });
+    r.start();
+    $('dlbox').textContent='রেকর্ড হচ্ছে… পড়া শেষ হলে ডাউনলোড লিংক আসবে। এই ট্যাব ছেড়ে যাবেন না। মাঝপথে "থামান" চাপলে এ পর্যন্ত অংশটুকু পাবেন।';
+    setTimeout(function(){ begin(s); },400);
+  };
+
+  function begin(s){
+    stopPlayback();
+    mode = voiceSel.value===ONLINE ? 'online' : 'local';
+    if(mode==='local' && !synth){ msg.textContent='আপনার ব্রাউজারে এই সুবিধা নেই। "অনলাইন ভয়েস" বেছে নিন।'; return; }
+    queue = chunk(s, mode==='online' ? 170 : 110); idx=0; running=true;
+    mode==='online' ? nextOnline() : nextLocal();
+  }
+
+  $('play').onclick=function(){
+    msg.textContent='';
+    var s=text.value.trim();
+    if(!s){ msg.textContent='আগে কিছু লিখুন।'; return; }
+    if(audio && audio.paused && running){ audio.play(); return; }
+    if(synth && synth.paused){ synth.resume(); return; }
+    stopAll();
+    begin(s);
+  };
+  $('pause').onclick=function(){
+    if(audio && !audio.paused){ audio.pause(); }
+    else if(synth && synth.speaking){ synth.pause(); }
+  };
+  $('stop').onclick=function(){
+    if(rec && rec.r.state==='recording'){   // while recording: finish now and keep what was recorded
+      stopPlayback(); finishRec();
+      $('dlbox').textContent='এ পর্যন্ত যা রেকর্ড হয়েছে তা দিয়ে ফাইল তৈরি হচ্ছে…';
+    } else stopAll();
+  };
+  $('clear').onclick=function(){ stopAll(); text.value=''; $('count').textContent='0 অক্ষর'; msg.textContent=''; };
+
+  text.addEventListener('input',function(){ $('count').textContent=text.value.length+' অক্ষর'; });
+  rate.addEventListener('input',function(){ $('rateV').textContent=(+rate.value).toFixed(2)+'x'; if(audio) applyOnlineRate(audio); });
+  vtype.addEventListener('change',function(){
+    if(audio) applyOnlineRate(audio);
+    // on a device with real male/female Bangla voices (e.g. Edge: Pradeep / Nabanita), switch to the matching one
+    if(vtype.value!=='child' && voiceSel.value!==ONLINE){
+      var re = vtype.value==='male' ? /pradeep|\bmale\b/i : /nabanita|\bfemale\b/i;
+      var v=voices.filter(isBn).find(function(x){return re.test(x.name);});
+      if(v) voiceSel.value=v.name;
+    }
+    showHint();
+  });
+  pitch.addEventListener('input',function(){ $('pitchV').textContent=(+pitch.value).toFixed(1); });
+  window.addEventListener('beforeunload',stopAll);
+})();
+</script>
+</body>
+</html>
