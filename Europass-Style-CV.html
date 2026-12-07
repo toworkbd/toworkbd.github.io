@@ -37,6 +37,7 @@ main{max-width:1280px;margin:0 auto;padding:14px 16px 56px}
 .actions{display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line);align-items:center}
 .btn{font:inherit;font-weight:700;font-size:14px;border:0;border-radius:10px;padding:10px 18px;cursor:pointer;color:#fff;background:linear-gradient(90deg,var(--brand),var(--brand2));box-shadow:0 4px 12px rgba(47,79,216,.3)}
 .btn:hover{filter:brightness(1.06)}
+.btn:focus-visible,details.sec>summary:focus-visible{outline:3px solid rgba(47,79,216,.45);outline-offset:2px}
 .arow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;width:100%}
 .arow>.btn{flex:1 1 0;min-height:48px;display:inline-flex;align-items:center;gap:9px;justify-content:center;text-align:center;white-space:nowrap}
 .btn.dl{display:inline-flex;align-items:center;gap:9px}
@@ -169,6 +170,9 @@ footer a{color:var(--brand);text-decoration:none;font-weight:600}
   .sheet{box-shadow:none;margin:0}
   @page{size:A4;margin:0}
 }
+/* action buttons (PDF / Main File / Upload File / last button): purple */
+#formbox .arow>.btn{background:linear-gradient(90deg,#5b1676,#7a2399);box-shadow:0 4px 12px rgba(91,22,118,.3)}
+#formbox .arow>.btn:focus-visible{outline:3px solid rgba(122,35,153,.45);outline-offset:2px}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2MPXSDJBBS"></script>
@@ -200,11 +204,11 @@ footer a{color:var(--brand);text-decoration:none;font-weight:600}
     <div class="box noprint" id="formbox">
       <div class="actions">
         <div class="arow">
-          <button class="btn dl" type="button" id="btn-dl" title="Download PDF" aria-label="Download PDF"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10.5l5 5 5-5"/><path d="M5 20h14"/></svg>PDF</button>
-          <button class="btn dl" type="button" id="btn-bak" title="Download Edit File" aria-label="Download Edit File"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10.5l5 5 5-5"/><path d="M5 20h14"/></svg>Edit File</button>
+          <button class="btn dl" type="button" id="btn-dl" title="Download PDF" aria-label="Download PDF"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fbbf24" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10.5l5 5 5-5"/><path d="M5 20h14"/></svg>PDF</button>
+          <button class="btn dl" type="button" id="btn-bak" title="Download Main File" aria-label="Download Main File"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fbbf24" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10.5l5 5 5-5"/><path d="M5 20h14"/></svg>Main File</button>
         </div>
         <div class="arow">
-          <button class="btn dl" type="button" id="btn-restore" title="Upload File - load a CV you saved earlier with Download Edit File" aria-label="Upload File"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M7 8l5-5 5 5"/><path d="M5 20h14"/></svg>Upload File</button>
+          <button class="btn dl" type="button" id="btn-restore" title="Upload File - load a CV you saved earlier with Download Main File" aria-label="Upload File"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M7 8l5-5 5 5"/><path d="M5 20h14"/></svg>Upload File</button>
           <input type="file" id="in-restore" accept=".json,application/json" style="display:none">
           <button class="btn" type="button" id="btn-clear">Clear all</button>
         </div>
@@ -263,10 +267,10 @@ footer a{color:var(--brand);text-decoration:none;font-weight:600}
         <div id="pv-wrap"><div id="pv-scale"><div id="cv-root"></div></div></div>
       </div>
       <div class="noprint" style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
-        <button class="btn dl" type="button" id="btn-dl2" title="Download PDF" aria-label="Download PDF"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10.5l5 5 5-5"/><path d="M5 20h14"/></svg>PDF</button>
-        <button class="btn dl" type="button" id="btn-bak2" title="Download Edit File" aria-label="Download Edit File"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10.5l5 5 5-5"/><path d="M5 20h14"/></svg>Edit File</button>
-        <button class="btn dl" type="button" id="btn-docx2" title="Download Word File" aria-label="Download Word File"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10.5l5 5 5-5"/><path d="M5 20h14"/></svg>Word File</button>
-        <span class="note">The PDF, editable backup file and Word file are saved directly to your device.</span>
+        <button class="btn dl" type="button" id="btn-dl2" title="Download PDF" aria-label="Download PDF"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fbbf24" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10.5l5 5 5-5"/><path d="M5 20h14"/></svg>PDF</button>
+        <button class="btn dl" type="button" id="btn-bak2" title="Download Main File" aria-label="Download Main File"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fbbf24" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10.5l5 5 5-5"/><path d="M5 20h14"/></svg>Main File</button>
+        <button class="btn dl" type="button" id="btn-docx2" title="Download Word File" aria-label="Download Word File"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fbbf24" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10.5l5 5 5-5"/><path d="M5 20h14"/></svg>Word File</button>
+        <span class="note">The PDF, Main File and Word file are saved directly to your device.</span>
       </div>
     </div>
   </div>
@@ -1093,6 +1097,44 @@ function fit() {
 /* ---------------- drag to reorder form sections ---------------- */
 function secList() { return [].slice.call($('formbox').querySelectorAll(':scope > details.sec')); }
 
+/* Accordion: opening one section closes all the others */
+$('formbox').addEventListener('toggle', function (e) {
+  var cur = e.target;
+  if (!cur || !cur.matches || !cur.matches('details.sec') || !cur.open) return;
+  secList().forEach(function (s) { if (s !== cur) s.open = false; });
+  try { cur.scrollIntoView({ block: 'nearest' }); } catch (x) {}
+}, true);
+
+/* Keyboard: after opening a section, Tab goes straight into its first field
+   (or to its "+ Add" button when the list is still empty) instead of skipping to the next section. */
+$('formbox').addEventListener('keydown', function (e) {
+  if (e.key !== 'Tab' || e.shiftKey) return;
+  var a = e.target;
+  var sum = a.tagName === 'SUMMARY' ? a : (a.classList && a.classList.contains('grip') ? a.parentNode : null);
+  if (!sum) return;
+  var sec = sum.parentNode;
+  if (!sec || !sec.matches || !sec.matches('details.sec') || !sec.open) return;
+  var first = sec.querySelector('input:not([type=hidden]):not([disabled]):not([tabindex="-1"]), textarea:not([disabled]), select:not([disabled])');
+  if (!first) first = sec.querySelector('.pad button:not([disabled])');
+  if (!first) return;
+  e.preventDefault();
+  first.focus();
+}, true);
+
+/* After "+ Add job / language / education", put the cursor in the new entry's first field */
+['btn-addjob', 'btn-addlang', 'btn-addedu'].forEach(function (id) {
+  var b = $(id);
+  if (!b) return;
+  b.addEventListener('click', function () {
+    setTimeout(function () {
+      var boxes = b.closest('details.sec').querySelectorAll('.edu');
+      var last = boxes[boxes.length - 1];
+      var f = last && last.querySelector('input:not([type=hidden]), textarea, select');
+      if (f) f.focus();
+    }, 0);
+  });
+});
+
 function applyOrder() {
   var box = $('formbox'), all = secList(), byId = {};
   all.forEach(function (n) { byId[n.getAttribute('data-sec')] = n; });
@@ -1584,7 +1626,7 @@ function restoreBackup(file) {
     var p;
     try { p = JSON.parse(String(rd.result)); } catch (e) { p = null; }
     if (!p || p.kind !== BACKUP_KIND || !p.data || typeof p.data !== 'object') {
-      alert('This is not a CV editable file made by To Work BD (Download Edit File).');
+      alert('This is not a CV editable file made by To Work BD (Download Main File).');
       return;
     }
     if (!confirm('Replace everything on this CV page with the data from "' + file.name + '"?')) return;
