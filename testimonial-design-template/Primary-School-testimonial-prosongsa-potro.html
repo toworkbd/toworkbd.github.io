@@ -34,7 +34,7 @@ body{margin:0;background:#f4f5fa;color:var(--ink);line-height:1.55;font-family:"
 @media (max-width:700px){.top .in{flex-direction:column;gap:4px}.top .back{position:static;transform:none}}
 .drow{position:relative;margin:0 0 14px}
 .mq{position:absolute;left:calc(50% + 128px);right:0;bottom:4px;overflow:hidden;white-space:nowrap;display:block;padding:5px 0;color:#c81e1e;font-weight:700;font-size:20px;text-decoration:none;text-align:left}
-.mq span{display:inline-block;padding-left:100%;animation:mq 14s linear infinite}
+.mq span{display:inline-block;padding-left:100%;animation:mq 26s linear infinite}
 .mq:hover span{animation-play-state:paused}
 @keyframes mq{to{transform:translateX(-100%)}}
 @media (max-width:700px){.mq{position:static;margin-top:6px}}
@@ -173,13 +173,19 @@ footer a{color:var(--g);font-weight:700;text-decoration:none}
 .dsel .td3{background:#f3f8ff;border:3px solid #1e3a8a;box-shadow:inset 0 0 0 2px #f3f8ff,inset 0 0 0 3px #93b4f0}
 .pvcol{position:sticky;top:12px}
 @media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.pvcol{position:static;order:-1}}
+.pact{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.pact .btn{border:0;border-radius:10px;font-weight:700;font-size:13px;padding:11px 14px;white-space:nowrap;color:#fff;background:linear-gradient(135deg,#5d1778,#7a2399);box-shadow:0 2px 6px rgba(93,23,120,.28)}
+.pact .btn:hover{filter:brightness(1.12);background:linear-gradient(135deg,#5d1778,#7a2399)}
+.pact .btn.shr,.pact .btn.shr:hover{background:linear-gradient(135deg,#128c4a,#25d366)}
+#pfhost{position:fixed;left:-20000px;top:0;width:1123px;height:794px}
+@media print{@page{size:A4 landscape;margin:0}html,body{margin:0!important;padding:0!important;background:#fff!important}body.pr>*:not(#pfhost){display:none!important}body.pr #pfhost{position:static!important;left:0!important;display:block!important;overflow:hidden}#pfhost,#pfhost *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 </head>
 <body>
 <div class="top"><div class="in"><a class="logo" href="../index.html" target="_top" aria-label="Home"><img src="../logo.png" width="82" height="46" alt="To Work BD logo"></a><a class="back" href="index.html">← সব প্রশংসাপত্র ডিজাইন</a></div></div>
 <main>
   <div class="drow"><div class="dsel" id="dsel" role="group" aria-label="সনদের ডিজাইন"></div>
-  <a class="mq" href="https://chromewebstore.google.com/detail/all-job-form-auto-filler/mimopbkpobmlnfilfhlclpeiediabpeg" target="_blank" rel="noopener"><span>সকল চাকুরির আবেদন ১ক্লিকে ১ মিনিটে করুন..........</span></a></div>
+  <div class="mq"><span><a href="https://chromewebstore.google.com/detail/all-job-form-auto-filler/mimopbkpobmlnfilfhlclpeiediabpeg" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">সকল চাকুরির আবেদন ১ক্লিকে ১ মিনিটে করুন..........</a><i style="display:inline-block;width:200px"></i><a href="https://chat.whatsapp.com/DbxIYNaLkVB821ZOYpOAbb" target="_blank" rel="noopener" style="color:#1d4ed8;text-decoration:none">আমাদের WhatsApp গ্রুপে Join করুন....</a></span></div></div>
   <div class="wrap">
     <div class="side">
       <div class="panel">
@@ -217,9 +223,11 @@ footer a{color:var(--g);font-weight:700;text-decoration:none}
 
     <div class="pvcol">
       <div id="pvbox"><div id="pvwrap"><div id="pvlive" style="transform-origin:0 0"></div></div></div>
+      <div class="pact" id="pact"><button type="button" class="btn" id="p_save">Save</button><button type="button" class="btn shr" id="p_share">Share Now</button><button type="button" class="btn" id="p_dlOne">Download</button><button type="button" class="btn" id="p_print">Print</button><button type="button" class="btn" id="p_main">Main File Download</button></div>
     </div>
   </div>
 </main>
+<div id="pfhost" aria-hidden="true"></div>
 
 <section class="about" lang="bn">
   <h2>Testimonial – প্রশংসাপত্র – অনলাইনে শিক্ষার্থীর প্রশংসাপত্র বানান</h2>
@@ -544,12 +552,19 @@ $('#pvX').addEventListener('click', () => $('#pv').close());
 $('#pvPdf').addEventListener('click', () => { const i = STU.findIndex(x => x.id === pvId); if(i >= 0) makePDF([[STU[i], i]], (STU[i].name || 'student') + '.pdf'); });
 
 /* ---------- PDF ---------- */
-async function makePDF(items, filename){
+var SHARE_MSG='Create From: https://toworkbd.github.io/';
+function isMobileShare(){ try{ if(navigator.userAgentData&&typeof navigator.userAgentData.mobile==='boolean'&&navigator.userAgentData.mobile)return true; }catch(e){} return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1); }
+function copyShareMsg(){
+  try{ if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(SHARE_MSG).catch(function(){}); return; } }catch(e){}
+  try{ var t=document.createElement('textarea'); t.value=SHARE_MSG; t.style.cssText='position:fixed;left:-9999px;top:0'; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }catch(e){}
+}
+async function makePDF(items, filename, share){
+  if(share) copyShareMsg();
   { const nm = val('school').replace(/[\\\/:*?"<>|]+/g, ' ').replace(/\s+/g, ' ').trim(); filename = (nm || 'Primary-School-testimonial-prosongsa-potro') + '.pdf'; }
   if(!window.jspdf || !window.html2canvas){ msg('PDF লাইব্রেরি লোড হয়নি। ইন্টারনেট সংযোগ দেখে পেজ রিফ্রেশ করুন।', 'err'); return; }
   const btns = document.querySelectorAll('.btn');
   let handle = null;
-  if(window.showSaveFilePicker){
+  if(!share && window.showSaveFilePicker){
     try{ handle = await window.showSaveFilePicker({suggestedName: filename, types:[{description:'PDF', accept:{'application/pdf':['.pdf']}}]}); }
     catch(e){ if(e && e.name === 'AbortError') return; handle = null; }
   }
@@ -568,14 +583,39 @@ async function makePDF(items, filename){
     }
     stage.innerHTML = '';
     const blob = doc.output('blob');
+    let dl = true;
+    if(share){
+      const file = new File([blob], filename, {type:'application/pdf'});
+      if(isMobileShare()&&navigator.canShare && navigator.canShare({files:[file]})){
+        try{ await navigator.share({files:[file], title:filename, text:SHARE_MSG}); dl = false; }catch(er){ dl = !(er && er.name === 'AbortError'); if(!dl) msg(''); }
+      }else{ alert('PDF ডাউনলোড হয়েছে এবং মেসেজ কপি হয়েছে। PDF টি WhatsApp বা Messenger-এ সংযুক্ত করে মেসেজ পেস্ট করে পাঠান।'); }
+    }
     if(handle){ const w = await handle.createWritable(); await w.write(blob); await w.close(); }
-    else { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
+    else if(dl){ const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
     msg('🎉 PDF তৈরি হয়েছে।');
   }catch(e){ console.error(e); msg('ত্রুটি: ' + (e.message || e), 'err'); }
   btns.forEach(b => b.disabled = false);
 }
 $('#pdfAll').addEventListener('click', () => { if(!STU.length){ msg('আগে শিক্ষার্থী যোগ করুন।', 'err'); return; } makePDF(STU.map((s, i) => [s, i]), 'protyayon-patra-sob.pdf'); });
 $('#pdfOne').addEventListener('click', () => { const st = formStudent(), i = editId ? Math.max(0, STU.findIndex(x => x.id === editId)) : STU.length; makePDF([[st, i]], (st.name || 'protyayon-patra') + '.pdf'); });
+
+$('#p_share').addEventListener('click', () => { const st = formStudent(), i = editId ? Math.max(0, STU.findIndex(x => x.id === editId)) : STU.length; makePDF([[st, i]], (st.name || 'protyayon-patra') + '.pdf', true); });
+if($('#p_dl')) $('#p_dl').addEventListener('click', () => $('#pdfAll').click());
+$('#p_dlOne').addEventListener('click', () => $('#pdfOne').click());
+$('#p_save').addEventListener('click', () => $('#saveStu').click());
+if($('#p_new')) $('#p_new').addEventListener('click', () => $('#newStu').click());
+$('#p_main').addEventListener('click', () => $('#mainFile').click());
+$('#p_print').addEventListener('click', async () => {
+  const host = $('#pfhost'), stage = $('#stage'); if(!host) return;
+  const st = formStudent(), i = editId ? Math.max(0, STU.findIndex(x => x.id === editId)) : STU.length;
+  const el = certEl(st, i); host.innerHTML = ''; host.appendChild(el); fitCert(el);
+  try{ await document.fonts.ready; await Promise.all([...el.querySelectorAll('img')].map(im => im.complete ? 0 : new Promise(r => { im.onload = im.onerror = r; }))); }catch(e){}
+  document.body.classList.add('pr');
+  const done = () => { document.body.classList.remove('pr'); host.innerHTML = ''; window.removeEventListener('afterprint', done); };
+  window.addEventListener('afterprint', done);
+  setTimeout(() => window.print(), 80);
+});
+new MutationObserver(() => { $('#p_save').textContent = $('#saveStu').textContent; }).observe($('#saveStu'), {childList:true});
 
 $('#mainFile').addEventListener('click', () => {
   const data = {id: 'm' + Date.now(), settings: S, students: STU};
