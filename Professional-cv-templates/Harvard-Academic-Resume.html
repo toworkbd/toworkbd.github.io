@@ -60,6 +60,13 @@ details.sec.dragging{background:#eef2ff;box-shadow:0 6px 18px rgba(47,79,216,.25
 body.sorting,body.sorting *{cursor:grabbing!important;user-select:none!important;-webkit-user-select:none!important}
 .fgrid{display:grid;grid-template-columns:1fr;gap:10px 12px;padding:2px 16px 16px}
 .fgrid .full{grid-column:1/-1}
+.fgrid.edugrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+#g-contact{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end}
+#g-mailing,#g-permanent{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#g-mailing>*,#g-permanent>*{grid-column:1/-1}
+#g-mailing>.field:has(#f-m_upazila),#g-mailing>.field:has(#f-m_dist),#g-permanent>.field:has(#f-p_upazila),#g-permanent>.field:has(#f-p_dist){grid-column:auto}
+#g-mailing>.field:has(#f-m_co),#g-mailing>.field:has(#f-m_village){grid-column:auto}
+#g-mailing,#g-permanent{align-items:end}
 .field label{display:block;font-size:12px;font-weight:600;color:var(--mut);margin-bottom:3px}
 .field input[type=text],.field input[type=tel],.field input[type=email],.field select,.field textarea{width:100%;font:inherit;font-size:14px;padding:8px 10px;border:1.5px solid #d6deea;border-radius:9px;background:#fff;color:var(--ink)}
 .field textarea{min-height:84px;resize:vertical}
@@ -67,6 +74,7 @@ body.sorting,body.sorting *{cursor:grabbing!important;user-select:none!important
 .chk{display:flex;gap:8px;align-items:center;font-size:13.5px;font-weight:600;padding:0 16px 12px}
 .edu{margin:0 16px 12px;padding:12px;border:1.5px dashed #cfd8f6;border-radius:12px;background:#f8faff}
 .edu .fgrid{padding:0}
+.edu-tg{flex:1;min-width:0;margin-right:8px;padding:4px 0;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .edu .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-weight:700;font-size:13px;color:var(--brand)}
 .phctl{display:none;gap:14px;align-items:center;flex-wrap:wrap;margin-top:10px;padding:10px;border:1.5px dashed #cfd8f6;border-radius:12px;background:#f8faff}
 .phpv{width:110px;height:110px;border-radius:6px;border:3px solid #fff;box-shadow:0 0 0 1.5px #cfd8f6;background:#eee center/cover no-repeat;cursor:grab;touch-action:none;flex:none}
@@ -172,6 +180,13 @@ footer a{color:var(--brand);text-decoration:none;font-weight:600}
 <link rel="icon" type="image/png" sizes="192x192" href="../favicon-192.png">
 <link rel="shortcut icon" href="../favicon.ico">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<style>
+.mq{position:sticky;top:0;z-index:1000;display:block;overflow:hidden;white-space:nowrap;padding:5px 0;color:#c81e1e;background:none;font-weight:700;font-size:20px;text-decoration:none;text-align:left}
+.mq span{display:inline-block;padding-left:100%;animation:mq 26s linear infinite}
+.mq:hover span{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-100%)}}
+@media print{.mq{display:none}}
+</style>
 </head>
 <body>
 
@@ -179,11 +194,9 @@ footer a{color:var(--brand);text-decoration:none;font-weight:600}
   <a class="hlogo" href="../index.html" aria-label="Home"><img src="../logo.png" width="107" height="60" alt="To Work BD logo"></a>
   <h1>Harvard Academic Resume</h1>
 </header>
+<div class="mq noprint"><span><a href="https://chromewebstore.google.com/detail/all-job-form-auto-filler/mimopbkpobmlnfilfhlclpeiediabpeg" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">সকল চাকুরির আবেদন করুন ১ক্লিকে ১ মিনিটে ..........</a><i style="display:inline-block;width:200px"></i><a href="https://chat.whatsapp.com/DbxIYNaLkVB821ZOYpOAbb" target="_blank" rel="noopener" style="color:#1d4ed8;text-decoration:none">আমাদের WhatsApp গ্রুপে Join করুন....</a></span></div>
 
 <main>
-  <div class="extbar noprint">
-    <a class="btn-ext" href="https://chromewebstore.google.com/detail/all-job-form-auto-filler/mimopbkpobmlnfilfhlclpeiediabpeg" target="_blank" rel="noopener">Get the extension</a>
-  </div>
 
   <div class="layout">
     <!-- ================= FORM ================= -->
@@ -368,7 +381,7 @@ var GROUPS = {
   'g-personal': [['name','Full name']],
   'g-contact': [['mobile','Phone (with country code)','tel'],['email','Email','email']],
   'g-mailing': [['m_village','Address (house / street)'],['m_upazila','City / Town'],['m_dist','State / Region'],['m_po','Postcode'],['m_country','Country']],
-  'g-permanent': [['p_co','C/O'],['p_village','Village / Road / House'],['p_po','Post office'],['p_code','Post code'],['p_upazila','Upazila / PS'],['p_dist','District']]
+  'g-permanent': [['p_village','Village / Road / House'],['p_po','Post office'],['p_code','Post code'],['p_upazila','Upazila / PS'],['p_dist','District']]
 };
 
 function buildFields() {
@@ -469,13 +482,21 @@ function buildLangs() {
   });
 }
 
+var jobOpen;   // the one job entry whose fields are showing
 function buildJobs() {
   var host = $('jobs-list');
   host.innerHTML = '';
+  if (jobOpen === undefined) jobOpen = d.jobs[d.jobs.length - 1];
   d.jobs.forEach(function (j, i) {
     var box = el('div', 'edu');
     var top = el('div', 'top');
-    top.appendChild(el('span', null, 'Job ' + (i + 1)));
+    var open = j === jobOpen;
+    var sum = [j.company, j.desig].filter(Boolean).join(', ');
+    var tg = el('button', 'edu-tg', (open ? '\u25BE ' : '\u25B8 ') + 'Job ' + (i + 1) + (!open && sum ? ': ' + sum : ''));
+    tg.type = 'button';
+    tg.setAttribute('aria-expanded', open);
+    tg.addEventListener('click', function () { jobOpen = open ? null : j; buildJobs(); });
+    top.appendChild(tg);
     var rm = el('button', 'btn danger sm', 'Remove');
     rm.type = 'button';
     rm.addEventListener('click', function () { d.jobs.splice(i, 1); buildJobs(); onChange(); });
@@ -498,6 +519,7 @@ function buildJobs() {
     ta.addEventListener('input', function () { j.desc = ta.value; onChange(); });
     wd.appendChild(ta);
     g.appendChild(wd);
+    if (!open) { g.style.display = 'none'; top.style.marginBottom = '0'; }
     box.appendChild(g);
     host.appendChild(box);
   });
@@ -509,7 +531,9 @@ function applySame() {
 
 var EDU_YEARS = [];
 for (var yy = new Date().getFullYear() + 5; yy >= 1970; yy--) EDU_YEARS.push(String(yy));
-var EDU_TITLES = ['SSC (Secondary School Certificate)','HSC (Higher Secondary Certificate)','Dakhil','Alim','Diploma','Honours / Bachelor','Masters','M.Phil / PhD'];
+var EDU_TITLES = ['SSC (Secondary School Certificate)','HSC (Higher Secondary Certificate)','Dakhil','Alim','Diploma','Honours / Bachelor','Masters','Fazil','Kamil','M.Phil / PhD'];
+var EDU_MADRASAH_SUBJECTS = ['Al-Quran & Islamic Studies','Al-Hadith & Islamic Studies','Al-Fiqh','Arabic Language & Literature','Islamic Studies','Islamic History & Culture'];
+var EDU_MADRASAH_UNIS = ['Islamic Arabic University','Islamic University, Kushtia'];
 var EDU_GROUPS = ['Science','Business Studies','Humanities','Technical','Vocational','General'];
 var EDU_SUBJECTS = ['Computer Science & Engineering','Civil Engineering','Electrical & Electronic Engineering','Mechanical Engineering','Accounting','Management','Finance','Marketing','English','Bangla','Economics','Political Science','Sociology','Social Science','Mathematics','Physics','Chemistry','Law'];
 var EDU_RES5 = ['5.00','4.50 - 4.99','4.00 - 4.49','3.50 - 3.99','3.00 - 3.49','2.50 - 2.99','2.00 - 2.49'];
@@ -525,7 +549,7 @@ var EDU_CFG = {
 function eduType(title) {
   var x = t(title);
   if (/diploma/i.test(x)) return EDU_CFG.tech;
-  if (/master|bachelor|honou?rs|phil|ph\.?\s?d|\bm\.?\s?s\.?\s?s\b|\bm\.?\s?sc\b|\bb\.?\s?sc\b|\bmba\b|\bbba\b|\bm\.?\s?a\b|\bb\.?\s?a\b|\bm\.?\s?com\b|\bb\.?\s?com\b|degree|graduat/i.test(x)) return EDU_CFG.uni;
+  if (/fazil|kamil|master|bachelor|honou?rs|phil|ph\.?\s?d|\bm\.?\s?s\.?\s?s\b|\bm\.?\s?sc\b|\bb\.?\s?sc\b|\bmba\b|\bbba\b|\bm\.?\s?a\b|\bb\.?\s?a\b|\bm\.?\s?com\b|\bb\.?\s?com\b|degree|graduat/i.test(x)) return EDU_CFG.uni;
   return EDU_CFG.school;
 }
 
@@ -559,13 +583,21 @@ function makeMenu(e, key, label, onSet) {
   return { el: w, label: lb, fill: fill };
 }
 
+var eduOpen;   // the one education entry whose fields are showing
 function buildEdu() {
   var host = $('edu-list');
   host.innerHTML = '';
+  if (eduOpen === undefined) eduOpen = d.edu[d.edu.length - 1];
   d.edu.forEach(function (e, i) {
     var box = el('div', 'edu');
     var top = el('div', 'top');
-    top.appendChild(el('span', null, 'Education ' + (i + 1)));
+    var open = e === eduOpen;
+    var sum = [e.title, e.year].filter(Boolean).join(', ');
+    var tg = el('button', 'edu-tg', (open ? '\u25BE ' : '\u25B8 ') + 'Education ' + (i + 1) + (!open && sum ? ': ' + sum : ''));
+    tg.type = 'button';
+    tg.setAttribute('aria-expanded', open);
+    tg.addEventListener('click', function () { eduOpen = open ? null : e; buildEdu(); });
+    top.appendChild(tg);
     var rm = el('button', 'btn danger sm', 'Remove');
     rm.type = 'button';
     rm.addEventListener('click', function () { d.edu.splice(i, 1); buildEdu(); onChange(); });
@@ -574,7 +606,6 @@ function buildEdu() {
 
     var g = el('div', 'fgrid');
     var tM = makeMenu(e, 'title', 'Exam / degree title', refresh);
-    tM.el.className += ' full';
     var gM = makeMenu(e, 'group', 'Group');
     var rw = el('div', 'field');
     var rrow = el('div'); rrow.style.cssText = 'display:flex;gap:8px;align-items:flex-start';
@@ -584,7 +615,7 @@ function buildEdu() {
     rin.type = 'text'; rin.autocomplete = 'off'; rin.value = e.result || '';
     rin.addEventListener('input', function () { e.result = rin.value; onChange(); });
     rl.appendChild(rin);
-    var ol = el('div'); ol.style.cssText = 'flex:none;width:64px';
+    var ol = el('div'); ol.style.cssText = 'flex:none;width:52px';
     ol.appendChild(el('label', null, 'Out of'));
     var oin = document.createElement('input');
     oin.type = 'text'; oin.autocomplete = 'off'; oin.setAttribute('inputmode', 'decimal'); oin.maxLength = 4;
@@ -606,13 +637,16 @@ function buildEdu() {
       if (!e.outofManual) { e.outof = String(c.out); oin.value = e.outof; }   // 5 for school, 4 for degrees, until the user types their own
       yM.label.textContent = c.pass;
       bM.label.textContent = c.board;
-      gM.fill(c.kind === 'school' ? EDU_GROUPS : EDU_SUBJECTS);
-      bM.fill(c.kind === 'uni' ? EDU_UNIS : EDU_BOARDS);
+      var mad = /fazil|kamil/i.test(e.title || '');
+      gM.fill(mad ? EDU_MADRASAH_SUBJECTS : c.kind === 'school' ? EDU_GROUPS : EDU_SUBJECTS);
+      bM.fill(mad ? EDU_MADRASAH_UNIS : c.kind === 'uni' ? EDU_UNIS : EDU_BOARDS);
     }
     tM.fill(EDU_TITLES);
     yM.fill(EDU_YEARS);
     refresh();
+    g.className += ' edugrid';
     [tM.el, gM.el, rw, yM.el, iw, bM.el].forEach(function (n) { g.appendChild(n); });
+    if (!open) { g.style.display = 'none'; top.style.marginBottom = '0'; }
     box.appendChild(g);
     host.appendChild(box);
   });
@@ -841,7 +875,7 @@ function blkEdu() {
 function blkExp() {
   var jobs = (d.jobs || []).filter(function (j) { return t(j.company) || t(j.desig) || t(j.section) || t(j.duration); });
   if (!jobs.length) return [];
-  var cols = [['company', 'Company Name'], ['desig', 'Designation'], ['section', 'Section'], ['duration', 'Duration']].filter(function (c) {
+  var cols = [['company', 'Company / Institute Name'], ['desig', 'Designation'], ['section', 'Section'], ['duration', 'Duration']].filter(function (c) {
     return jobs.some(function (j) { return t(j[c[0]]); });
   });
   return [{ title: 'Job Experience', table: { head: cols.map(function (c) { return c[1]; }),
@@ -858,8 +892,8 @@ function blkPersonal() {
 }
 function blkAddr() {
   var A = d.same
-    ? { co: d.m_co, v: d.m_village, po: d.m_po, code: '', up: d.m_upazila, di: d.m_dist }
-    : { co: d.p_co, v: d.p_village, po: d.p_po, code: d.p_code, up: d.p_upazila, di: d.p_dist };
+    ? { co: '', v: d.m_village, po: d.m_po, code: '', up: d.m_upazila, di: d.m_dist }
+    : { co: '', v: d.p_village, po: d.p_po, code: d.p_code, up: d.p_upazila, di: d.p_dist };
   var l1 = [], l2 = [];
   if (t(A.co)) l1.push('C/O: ' + t(A.co));
   if (t(A.v)) l1.push('Village: ' + t(A.v));
@@ -1658,6 +1692,7 @@ function init() {
   $('in-restore').addEventListener('change', function () { var f = this.files && this.files[0]; this.value = ''; restoreBackup(f); });
   $('btn-addjob').addEventListener('click', function () {
     d.jobs.push({ company: '', desig: '', section: '', duration: '' });
+    jobOpen = d.jobs[d.jobs.length - 1];
     buildJobs(); onChange();
   });
   $('btn-addlang').addEventListener('click', function () {
@@ -1666,6 +1701,7 @@ function init() {
   });
   $('btn-addedu').addEventListener('click', function () {
     d.edu.push({ title: '', group: '', result: '', year: '', inst: '', board: '' });
+    eduOpen = d.edu[d.edu.length - 1];
     buildEdu(); onChange();
   });
   $('btn-clear').addEventListener('click', function () {
