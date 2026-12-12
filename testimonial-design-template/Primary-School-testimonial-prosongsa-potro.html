@@ -29,7 +29,15 @@
 *{box-sizing:border-box}
 body{margin:0;background:#f4f5fa;color:var(--ink);line-height:1.55;font-family:"Noto Sans Bengali","Nirmala UI","Kalpurush","Siyam Rupali",Inter,system-ui,sans-serif}
 .top{background:#fff;border-bottom:1px solid var(--line);padding:8px 16px}
-.top .in{max-width:1240px;margin:0 auto}
+.top .in{max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;position:relative;min-height:46px}
+.top .back{position:absolute;left:0;top:50%;transform:translateY(-50%);font-size:14px;font-weight:700;color:#0d6b4b;text-decoration:none}
+@media (max-width:700px){.top .in{flex-direction:column;gap:4px}.top .back{position:static;transform:none}}
+.drow{position:relative;margin:0 0 14px}
+.mq{position:absolute;left:calc(50% + 128px);right:0;bottom:4px;overflow:hidden;white-space:nowrap;display:block;padding:5px 0;color:#c81e1e;font-weight:700;font-size:20px;text-decoration:none;text-align:left}
+.mq span{display:inline-block;padding-left:100%;animation:mq 14s linear infinite}
+.mq:hover span{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-100%)}}
+@media (max-width:700px){.mq{position:static;margin-top:6px}}
 .logo{display:inline-flex;align-items:center;text-decoration:none}.logo img{height:42px;width:auto;display:block}
 main{max-width:1240px;margin:0 auto;padding:16px 14px 26px}
 .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px;align-items:start}.wrap>div{min-width:0}
@@ -75,7 +83,7 @@ footer a{color:var(--g);font-weight:700;text-decoration:none}
 /* ===== সার্টিফিকেট (A4 ল্যান্ডস্কেপ 1123 x 794 px) ===== */
 .cert{width:1123px;height:794px;color:#111;position:relative;overflow:hidden;line-height:1.4}
 /* ---- ডিজাইন ১: হলুদ জমিন, সোনালি বর্ডার ---- */
-.cert.d1{background:#fdf0b8}
+.cert.d1{background:#fffbe3}
 .cert.d1 .b1{position:absolute;inset:14px;border:11px dotted #c8961a}
 .cert.d1 .b2{position:absolute;inset:32px;border:2px solid #c8961a}
 .cert .wm{position:absolute;left:50%;top:52%;width:380px;height:380px;margin:-190px 0 0 -190px;object-fit:contain;opacity:.13}
@@ -85,19 +93,24 @@ footer a{color:var(--g);font-weight:700;text-decoration:none}
 .cert .hc .m{font-size:15px;line-height:1.35}
 .cert .hc .sn{font-size:34px;font-weight:700;color:#1a56b8;line-height:1.35;margin-top:2px}
 .cert .hc .sa{font-size:14.5px;font-weight:700;line-height:1.5}
-.cert .gt{position:absolute;right:62px;top:146px;width:226px;border-collapse:collapse;font-size:12.5px;background:rgba(255,255,255,.35)}
-.cert .gt td,.cert .gt th{border:1px solid #444;padding:1px 5px;text-align:center;line-height:1.35}
+.cert .gt{position:absolute;right:62px;top:146px;width:226px;border-collapse:collapse;font-size:13px;background:rgba(255,255,255,.35)}
+.cert .gt td,.cert .gt th{border:1px solid #444;padding:1px 5px;text-align:center;line-height:1.3}
 .cert .tr{position:absolute;left:74px;right:74px;top:268px;display:flex;justify-content:space-between;align-items:flex-end;font-size:19px}
 .cert .tr .tt{position:absolute;left:0;right:0;text-align:center;font-size:30px;font-weight:700;pointer-events:none}
 .cert .tr .tt span{border-bottom:2px solid #111;padding:0 14px 0}
 .cert .bd{position:absolute;left:74px;right:74px;top:326px}
-.cert .r{display:flex;gap:26px;font-size:20.5px;line-height:1.55;border-bottom:1px dotted #8a7a3a;padding:3px 0}
+.cert .r{display:flex;gap:26px;font-size:20.5px;line-height:1.55;padding:3px 0}
 .cert .r>span{flex:1;display:flex;gap:6px;white-space:nowrap}
 .cert .v{font-weight:700}
+.cert .f{flex:1 1 0;min-width:60px;border-bottom:1.5px solid #222;text-align:center;min-height:1.45em}
+.cert .sl{display:inline-block;min-width:170px;height:1.1em;border-bottom:1.5px solid #222;vertical-align:-3px}
+.cert.d2 .f,.cert.d2 .sl,.cert.d2 .para b.e{border-bottom-color:#0b5d3b}
+.cert.d3 .f,.cert.d3 .sl,.cert.d3 .para b.e{border-bottom-color:#1e3a8a}
 .cert .para{font-size:20.5px;line-height:1.95;text-align:justify;margin-top:10px}
 .cert .para b{font-weight:700;border-bottom:1px dotted #333;padding:0 4px}
+.cert .para b.e{display:inline-block;min-width:120px;height:1.15em;border-bottom:1.5px solid #222;padding:0;vertical-align:-3px}
 .cert .sgl{position:absolute;left:74px;bottom:56px;font-size:17px;line-height:1.9}
-.cert .sgr{position:absolute;right:74px;bottom:56px;font-size:17px;text-align:center;min-width:250px}
+.cert .sgr{position:absolute;right:74px;bottom:104px;font-size:17px;text-align:center;min-width:250px}
 .cert .sgr .ln{border-top:1.5px solid #111;padding-top:4px}
 /* ---- ডিজাইন ২: সাদা জমিন, সবুজ বর্ডার ---- */
 .cert.d2{background:#fff}
@@ -133,6 +146,14 @@ footer a{color:var(--g);font-weight:700;text-decoration:none}
 .side :is(input,select,textarea):focus{outline:2px solid #2f4fd8;outline-offset:0;border-color:transparent}
 .side .g2{gap:8px;align-items:end}
 .side #sf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:8px;align-items:end}
+.side #sf>.gtbox{grid-column:1/-1;margin:6px 0 8px}
+.gtbox .gtl{font-size:13px;font-weight:700;color:#2f4fd8;margin-bottom:4px}
+.gtbox table{width:100%;border-collapse:collapse;table-layout:fixed}
+.gtbox th{background:#eef2ff;color:#1e3a8a;font-size:12.5px;padding:3px 4px;border:1px solid #cbd5e1;line-height:1.3}
+.gtbox td{border:1px solid #cbd5e1;padding:0}
+.gtbox td input{margin:0;border:0;border-radius:0;text-align:center;padding:2px 4px;font-size:13px;line-height:1.3;height:24px;background:transparent}
+.gtbox th:nth-child(1),.gtbox th:nth-child(2){width:28%}
+.gtbox th:nth-child(2){width:18%}
 .side #sf>.hint,.side #sf>label:has(textarea),.side #sf>label:has([data-k^="h"],[data-k="school"]){grid-column:1/-1}
 .side .logobox{flex-wrap:wrap}
 .side .btn{border:0;border-radius:10px;font-weight:700;font-size:13px;background:#f1f5f9;color:#334155}
@@ -143,49 +164,53 @@ footer a{color:var(--g);font-weight:700;text-decoration:none}
 .side .stu .ac .btn{background:#f3e9f8;color:#5d1778;padding:6px 10px}
 .side .stu .no{background:#eaefff;color:#2f4fd8}
 .lhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:18px}
+.dsel{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:0}
+.dsel button{appearance:none;border:2px solid transparent;background:#fff;border-radius:10px;padding:4px 4px 3px;cursor:pointer;font:inherit;font-size:11.5px;line-height:1.3;color:var(--mut);box-shadow:0 1px 3px rgba(15,23,42,.15)}
+.dsel button.on{border-color:#2f4fd8;color:#2f4fd8;font-weight:700}
+.dsel i{display:block;width:62px;height:44px;border-radius:3px;background:#fff;border:3px solid #cbd5e1;margin-bottom:2px}
+.dsel .td1{background:#fffbe3;border:3px dotted #c8961a}
+.dsel .td2{background:#fff;border:3px double #0b5d3b}
+.dsel .td3{background:#f3f8ff;border:3px solid #1e3a8a;box-shadow:inset 0 0 0 2px #f3f8ff,inset 0 0 0 3px #93b4f0}
 .pvcol{position:sticky;top:12px}
 @media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.pvcol{position:static;order:-1}}
 </style>
 </head>
 <body>
-<div class="top"><div class="in"><a class="logo" href="../index.html" target="_top" aria-label="Home"><img src="../logo.png" width="82" height="46" alt="To Work BD logo"></a><a href="index.html" style="margin-left:16px;font-size:14px;font-weight:700;color:#0d6b4b;text-decoration:none">← সব প্রশংসাপত্র ডিজাইন</a></div></div>
+<div class="top"><div class="in"><a class="logo" href="../index.html" target="_top" aria-label="Home"><img src="../logo.png" width="82" height="46" alt="To Work BD logo"></a><a class="back" href="index.html">← সব প্রশংসাপত্র ডিজাইন</a></div></div>
 <main>
+  <div class="drow"><div class="dsel" id="dsel" role="group" aria-label="সনদের ডিজাইন"></div>
+  <a class="mq" href="https://chromewebstore.google.com/detail/all-job-form-auto-filler/mimopbkpobmlnfilfhlclpeiediabpeg" target="_blank" rel="noopener"><span>সকল চাকুরির আবেদন ১ক্লিকে ১ মিনিটে করুন..........</span></a></div>
   <div class="wrap">
     <div class="side">
       <div class="panel">
-        <details open>
-          <summary>🏫 স্কুলের নাম, ঠিকানা ও সার্টিফিকেটের লেখা (এখানে বদলান)</summary>
-          <p class="hint">যা লিখবেন সেটাই সার্টিফিকেটে বসবে এবং এই ব্রাউজারে সেভ থাকবে। ঘর ফাঁকা রাখলে ধূসর ডিফল্ট (নমুনা) লেখা ব্যবহার হবে।</p>
-          <label>সার্টিফিকেটের ডিজাইন<select id="fDesign"></select></label>
+        <div>
           <div id="sf"></div>
           <div class="fontbox">
-            <b>সার্টিফিকেটের ফন্ট</b>
             <div class="g2">
               <label>লেখার ফন্ট<select id="fBody"></select></label>
-              <label>স্কুলের নাম ও শিরোনামের ফন্ট<select id="fTitle"></select></label>
+              <label>শিরোনামের ফন্ট<select id="fTitle"></select></label>
             </div>
           </div>
-          <div class="row"><button class="btn dan" id="resetAll" type="button">সব ডিফল্টে ফিরুন</button></div>
-        </details>
+        </div>
       </div>
 
       <div class="panel">
-        <h2>তথ্য দিন</h2><p class="sec-t">শিক্ষার্থীর তথ্য</p>
         <label>শিক্ষার্থীর নাম<input id="s-name" autocomplete="off"></label>
         <div class="g2"><label>পিতা<input id="s-father" autocomplete="off"></label><label>মাতা<input id="s-mother" autocomplete="off"></label></div>
         <div class="g2"><label>গ্রাম<input id="s-vill" autocomplete="off"></label><label>ডাকঘর<input id="s-post" autocomplete="off"></label></div>
         <div class="g2"><label>উপজেলা<input id="s-upz" autocomplete="off"></label><label>জেলা<input id="s-dist" autocomplete="off"></label></div>
-        <div class="g2"><label>জন্ম তারিখ (ক্যালেন্ডার থেকে বাছুন)<input id="s-dob" type="date"></label><label>রোল নং<input id="s-roll" autocomplete="off"></label></div>
+        <div class="g2"><label>জন্ম তারিখ<input id="s-dob" type="date"></label><label>রোল নং<input id="s-roll" autocomplete="off"></label></div>
         <div class="g2">
           <label>অর্জিত ফলাফল<select id="s-result"><option value="">— বেছে নিন —</option></select></label>
           <label>গ্রেড<select id="s-grade"><option value="">— বেছে নিন —</option></select></label>
         </div>
+        <label id="s-result-other-wrap" style="display:none">অর্জিত ফলাফল (নিজের মতো লিখুন)<input id="s-result-other" autocomplete="off" placeholder="যেমন: ৪.৭৫"></label>
         <div class="g2"><label>সিরিয়াল (ফাঁকা = স্বয়ংক্রিয়)<input id="s-serial" autocomplete="off"></label></div>
-        <div class="acts"><button class="btn" id="saveStu" type="button">Save</button><button class="btn" id="newStu" type="button">New Form</button><button class="btn" id="pdfOne" type="button">Download</button><button class="btn" id="pdfAll" type="button">All Pdf Download</button><button class="btn" id="pdfBlank" type="button">Blank Pdf Download</button></div>
+        <div class="acts"><button class="btn" id="saveStu" type="button">Save</button><button class="btn" id="newStu" type="button">New Form</button><button class="btn" id="pdfOne" type="button">Download</button><button class="btn" id="pdfAll" type="button">All Pdf Download</button><button class="btn" id="mainFile" type="button" title="পরে এডিট করার ফাইল">Main File Download</button></div>
         <div id="st" role="status"></div>
         <div class="lhead"><h2 id="lt">শিক্ষার্থী তালিকা (০)</h2><button class="btn dan" id="clearAll" type="button">All Delete</button></div>
         <div id="list"></div>
-        <p class="hint">PDF হবে A4 ল্যান্ডস্কেপ, প্রতি শিক্ষার্থীর জন্য এক পৃষ্ঠা।</p>
+        <p class="hint">PDF হবে A4 ল্যান্ডস্কেপ, প্রতি শিক্ষার্থীর জন্য এক পৃষ্ঠা। ফাঁকা রাখা ঘর সনদে লাইন হয়ে থাকবে, ছাপার পর কলমে লেখা যাবে।</p>
       </div>
 
     </div>
@@ -212,6 +237,8 @@ footer a{color:var(--g);font-weight:700;text-decoration:none}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
+const PRISTINE = document.documentElement.outerHTML;
+let MAIN = null; try{ const md = document.getElementById('mainData'); if(md) MAIN = JSON.parse(md.textContent); }catch(e){}
 const $ = s => document.querySelector(s);
 const toBn = s => String(s).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
 const toEn = s => String(s).replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d));
@@ -247,17 +274,17 @@ const D = {
   est:'১৯৭০', eiin:'১২৩৪৫৬৭৮৯০১',
   year:'২০২৬', cls:'৫ম', date:'',
   title:'প্রশংসাপত্র',
-  body:'এই বিদ্যালয়ে {শিক্ষাবর্ষ} শিক্ষাবর্ষে {শ্রেণি} শ্রেণিতে অধ্যয়ন শেষে চূড়ান্ত মূল্যায়ন পরীক্ষায় অংশগ্রহণ করে সাফল্যের সাথে উত্তীর্ণ হয়েছে। তার অর্জিত ফলাফল {ফলাফল}, গ্রেড {গ্রেড}। সে পরবর্তী শ্রেণিতে উন্নীত হওয়ার যোগ্য। আমি তার সর্বাঙ্গীণ সাফল্য কামনা করি।',
-  gt:'৮০-১০০, ক, অতি উত্তম\n৬০-৭৯, খ, উত্তম\n৪০-৫৯, গ, সন্তোষজনক\n০-৩৯, ঘ, সহায়তা প্রয়োজন'
+  body:'এই বিদ্যালয়ে {শিক্ষাবর্ষ} শিক্ষাবর্ষে {শ্রেণি} শ্রেণিতে অধ্যয়ন শেষে চূড়ান্ত মূল্যায়ন পরীক্ষায় অংশগ্রহণ করে সাফল্যের সাথে উত্তীর্ণ হয়েছে। তার অর্জিত ফলাফল {ফলাফল}, গ্রেড {গ্রেড}। সে পরবর্তী শ্রেণিতে উন্নীত হওয়ার যোগ্য।\nআমি তার সর্বাঙ্গীণ সাফল্য কামনা করি।',
+  gt:'৮০-১০০, A+, ৫.০০\n৭০-৭৯, A, ৪.০০\n৬০-৬৯, A-, ৩.৫০\n৫০-৫৯, B, ৩.০০\n৪০-৪৯, C, ২.০০\n৩৩-৩৯, D, ১.০০\n০-৩২, F, ০.০০'
 };
 const SFIELDS = [
   ['school','স্কুলের নাম'],['vill','স্কুলের গ্রাম'],['post','স্কুলের ডাকঘর'],['upz','স্কুলের উপজেলা'],['dist','স্কুলের জেলা'],
   ['est','বিদ্যালয় প্রতিষ্ঠার সন'],['eiin','EIIN/IPEMIS নং'],['year','শিক্ষাবর্ষ'],['cls','শ্রেণি'],
   ['date','তারিখ'],['title','সার্টিফিকেটের শিরোনাম'],
-  ['gt','গ্রেড টেবিল (প্রতি লাইনে: নম্বর, গ্রেড, ফলাফল)','ta']
+  ['gt','গ্রেড টেবিল (প্রতি লাইনে: নম্বর, গ্রেড, জিপিএ)','ta']
 ];
-const RESULTS = ['অতি উত্তম','উত্তম','সন্তোষজনক','সহায়তা প্রয়োজন'];
-const GRADES = ['ক','খ','গ','ঘ'];
+const RESULTS = ['৫.০০','৪.০০','৩.৫০','৩.০০','২.০০','১.০০','০.০০'];
+const GRADES = ['A+','A','A-','B','C','D','F'];
 const FONTS = [
   ['Noto Serif Bengali',"'Noto Serif Bengali','Noto Sans Bengali',serif"],
   ['Noto Sans Bengali',"'Noto Sans Bengali',sans-serif"],
@@ -274,6 +301,9 @@ const store = {
   set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){ msg('ব্রাউজারে সেভ করা যায়নি (জায়গা শেষ বা প্রাইভেট মোড)।', 'err'); } },
   del(k){ try{ localStorage.removeItem(k); }catch(e){} }
 };
+/* নতুন সংস্করণে পুরনো সেভ করা সেটিংস (যেমন আগের গ্রেড টেবিল) একবার মুছে ডিফল্টে ফেরে; শিক্ষার্থী তালিকা মোছে না। সংস্করণ বদলালে নিচের নম্বর বাড়ান */
+const DATA_VER = '2';
+try{ if(localStorage.getItem('pm_ver') !== DATA_VER){ localStorage.removeItem('pm_settings'); localStorage.setItem('pm_ver', DATA_VER); } }catch(e){}
 let S = store.get('pm_settings', {});
 let STU = store.get('pm_students', []);
 let editId = null, hasMy = false;
@@ -309,23 +339,54 @@ function fillFontSelects(){
 }
 
 /* ---------- সেটিংস UI ---------- */
+function gtHtml(l){
+  const rows = ((S.gt && S.gt.trim()) ? S.gt : D.gt).split(/\n/).map(x => x.split(',').map(y => y.trim()));
+  while(rows.length < 4) rows.push(['', '', '']);
+  return `<div class="gtbox"><div class="gtl">গ্রেড টেবিল (ঘরে ক্লিক করে বদলান)</div><table><tr><th>নম্বর</th><th>গ্রেড</th><th>জিপিএ</th></tr>`
+    + rows.map(r => `<tr data-r>` + [0, 1, 2].map(i => `<td><input data-gt value="${esc(r[i] || '')}" autocomplete="off"></td>`).join('') + `</tr>`).join('')
+    + `</table></div>`;
+}
 function buildSettings(){
-  $('#sf').innerHTML = SFIELDS.map(([k, l, t]) => t
+  $('#sf').innerHTML = SFIELDS.map(([k, l, t]) => k === 'title'
+    ? `<label>${l}<select data-title><option value="প্রশংসাপত্র">প্রশংসাপত্র</option><option value="প্রত্যয়নপত্র">প্রত্যয়নপত্র</option><option value="__other">অন্যান্য</option></select></label><label data-title-wrap style="display:none">শিরোনাম (নিজের মতো লিখুন)<input data-title-in autocomplete="off"></label>`
+    : k === 'gt'
+    ? gtHtml(l)
+    : t
     ? `<label>${l}<textarea data-k="${k}" placeholder="${esc(D[k])}">${esc(S[k] || '')}</textarea></label>` + (k === 'body' ? '<p class="hint">লেখার মধ্যে এগুলো ব্যবহার করুন: <code>{শিক্ষাবর্ষ}</code> <code>{শ্রেণি}</code> <code>{ফলাফল}</code> <code>{গ্রেড}</code> <code>{রোল}</code> <code>{নাম}</code></p>' : '')
     : `<label>${l}<input data-k="${k}" placeholder="${esc(D[k] || (k === 'date' ? today() : ''))}" value="${esc(S[k] || '')}" autocomplete="off"></label>`).join('');
+  $('#sf').querySelectorAll('[data-gt]').forEach(el => el.addEventListener('input', () => {
+    const rows = [...$('#sf').querySelectorAll('tr[data-r]')].map(tr => [...tr.querySelectorAll('input')].map(i => i.value.replace(/[,\n]/g, ' ').trim()));
+    S.gt = rows.map(r => r.join(', ')).join('\n'); store.set('pm_settings', S); livePreview();
+  }));
   $('#sf').querySelectorAll('[data-k]').forEach(el => el.addEventListener('input', () => { S[el.dataset.k] = el.value; store.set('pm_settings', S); livePreview(); }));
   
   fillFontSelects();
-  $('#fDesign').innerHTML = Object.entries(DESIGNS).map(([k, d]) => `<option value="${k}">${esc(d.name)}</option>`).join('');
-  $('#fDesign').value = designKey();
+  const tSel = $('#sf [data-title]'), tIn = $('#sf [data-title-in]');
+  tSel.addEventListener('change', () => {
+    if(tSel.value === '__other'){ tIn.value = ''; S.title = ''; $('#sf [data-title-wrap]').style.display = 'block'; tIn.focus(); }
+    else { S.title = tSel.value; $('#sf [data-title-wrap]').style.display = 'none'; }
+    store.set('pm_settings', S); livePreview();
+  });
+  tIn.addEventListener('input', () => { S.title = tIn.value; store.set('pm_settings', S); livePreview(); });
+  titleSync();
+  buildDesignBtns();
 }
-$('#fDesign').addEventListener('change', e => { S.design = e.target.value; store.set('pm_settings', S); livePreview(); });
-['fBody','fTitle'].forEach(id => $('#' + id).addEventListener('change', e => { S[id] = e.target.value; store.set('pm_settings', S); livePreview(); }));
-
-$('#resetAll').addEventListener('click', async () => {
-  if(!confirm('স্কুলের সব তথ্য, লোগো ও ফন্ট ডিফল্টে ফিরবে। শিক্ষার্থী তালিকা মুছবে না। চালিয়ে যাবেন?')) return;
-  S = {}; store.del('pm_settings'); await idb.clear(); location.reload();
+function titleSync(){
+  const sel = $('#sf [data-title]'), wrap = $('#sf [data-title-wrap]'), inp = $('#sf [data-title-in]'); if(!sel) return;
+  const cur = (S.title && S.title.trim()) || DESIGNS[designKey()].title || D.title;
+  if(cur === 'প্রশংসাপত্র' || cur === 'প্রত্যয়নপত্র'){ sel.value = cur; wrap.style.display = 'none'; }
+  else { sel.value = '__other'; wrap.style.display = 'block'; inp.value = cur; }
+}
+function buildDesignBtns(){
+  $('#dsel').innerHTML = Object.entries(DESIGNS).map(([k, d], n) => `<button type="button" data-d="${k}" title="${esc(d.name)}" aria-label="${esc(d.name)}" class="${k === designKey() ? 'on' : ''}"><i class="t${k}" style="background:${d.bg}"></i>ডিজাইন ${toBn(n + 1)}</button>`).join('');
+}
+$('#dsel').addEventListener('click', e => {
+  const b = e.target.closest('button[data-d]'); if(!b) return;
+  S.design = b.dataset.d; store.set('pm_settings', S);
+  $('#dsel').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+  titleSync(); livePreview();
 });
+['fBody','fTitle'].forEach(id => $('#' + id).addEventListener('change', e => { S[id] = e.target.value; store.set('pm_settings', S); livePreview(); }));
 
 /* ---------- সার্টিফিকেট তৈরি ---------- */
 const dots = '…………………';
@@ -337,11 +398,11 @@ const dots = '…………………';
    বাকি সব (ফর্ম, তালিকা, PDF, সেভ) নিজে থেকেই কাজ করবে।
    ===================================================================== */
 const DESIGNS = {
-  d1: {name:'ডিজাইন ১ – হলুদ জমিন, সোনালি বর্ডার', bg:'#fdf0b8', html: c => certHtml(c, {wm:true})},
+  d1: {name:'ডিজাইন ১ – হলুদ জমিন, সোনালি বর্ডার', bg:'#fffbe3', html: c => certHtml(c, {wm:true})},
   d2: {name:'ডিজাইন ২ – সাদা জমিন, সবুজ বর্ডার',   bg:'#ffffff', html: c => certHtml(c, {wm:false})},
   d3: {name:'ডিজাইন ৩ – ৫ম শ্রেণির প্রত্যয়নপত্র (নীল)', bg:'#f3f8ff', html: c => certHtml(c, {wm:true}),
        title:'প্রত্যয়নপত্র',
-       body:'এই বিদ্যালয়ে {শিক্ষাবর্ষ} শিক্ষাবর্ষে পঞ্চম শ্রেণিতে অধ্যয়ন শেষে প্রাথমিক শিক্ষা সমাপনী মূল্যায়নে অংশগ্রহণ করে সাফল্যের সাথে উত্তীর্ণ হয়েছে। তার অর্জিত ফলাফল {ফলাফল}, গ্রেড {গ্রেড}। সে ষষ্ঠ শ্রেণিতে ভর্তির যোগ্য। আমি তার সর্বাঙ্গীণ সাফল্য কামনা করি।'}
+       body:'এই বিদ্যালয়ে {শিক্ষাবর্ষ} শিক্ষাবর্ষে পঞ্চম শ্রেণিতে অধ্যয়ন শেষে প্রাথমিক শিক্ষা সমাপনী মূল্যায়নে অংশগ্রহণ করে সাফল্যের সাথে উত্তীর্ণ হয়েছে। তার অর্জিত ফলাফল {ফলাফল}, গ্রেড {গ্রেড}। সে পরবর্তী শ্রেণিতে ভর্তি হওয়ার যোগ্য।\nআমি তার সর্বাঙ্গীণ সাফল্য কামনা করি।'}
 };
 /* প্রতিটি ডিজাইন চাইলে নিজের ডিফল্ট title ও body দিতে পারে; ব্যবহারকারী সেটিংসে কিছু লিখলে সেটাই অগ্রাধিকার পায় */
 const dsg = k => (S[k] && S[k].trim()) || DESIGNS[designKey()][k] || D[k];
@@ -354,11 +415,11 @@ function certCtx(st, idx){
   return {
     g, dots, dt, V, tf: fontStack(S.fTitle),
     logoL: LOGO_L, logoR: LOGO_R,
-    para: esc(dsg('body')).replace(/\{([^}]+)\}/g, (m, k) => { if(!(k in map)) return m; return '<b>' + (map[k] ? esc(map[k]) : dots) + '</b>'; }),
+    para: esc(dsg('body')).replace(/\n/g, '<br>').replace(/\{([^}]+)\}/g, (m, k) => { if(!(k in map)) return m; return map[k] ? '<b>' + esc(map[k]) + '</b>' : '<b class="e"></b>'; }),
     serial: g.serial ? g.serial : (st ? toBn(idx + 1) : dots),
     rows: val('gt').split(/\n/).map(l => l.split(',').map(x => x.trim())).filter(c => c[0]),
     addr: `গ্রাম: ${val('vill')}, ডাকঘর: ${val('post')}, উপজেলা: ${val('upz')}, জেলা: ${val('dist')}`,
-    fld: (l, v) => `<span>${l}:${V(v)}<i style="flex:1"></i></span>`
+    fld: (l, v) => `<span>${l}:<span class="f">${V(v)}</span></span>`
   };
 }
 function certHtml(c, o){
@@ -369,18 +430,33 @@ function certHtml(c, o){
     <div class="hc"><div class="m">${esc(val('h1'))}</div><div class="m">${esc(val('h2'))}</div><div class="m">${esc(val('h3'))}</div>
       <div class="sn" style="font-family:${c.tf}">${esc(val('school'))}</div>
       <div class="sa">${esc(c.addr)}</div><div class="sa">বিদ্যালয় প্রতিষ্ঠার সন: ${esc(val('est'))} খ্রি., EIIN/IPEMIS নং: ${esc(val('eiin'))}</div></div>
-    <table class="gt"><tr><th>নম্বর</th><th>গ্রেড</th><th>ফলাফল</th></tr>${c.rows.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1] || '')}</td><td>${esc(r[2] || '')}</td></tr>`).join('')}</table>
-    <div class="tr"><span>সিরিয়াল নং: <b>${esc(c.serial)}</b></span><div class="tt" style="font-family:${c.tf}"><span>${esc(dsg('title'))}</span></div><span>তারিখ: <b>${esc(c.dt)}</b></span></div>
+    <table class="gt"><tr><th>নম্বর</th><th>গ্রেড</th><th>জিপিএ</th></tr>${c.rows.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1] || '')}</td><td>${esc(r[2] || '')}</td></tr>`).join('')}</table>
+    <div class="tr"><span>সিরিয়াল নং: <b>${esc(c.serial)}</b></span><div class="tt" style="font-family:${c.tf}"><span>${esc(dsg('title'))}</span></div><span></span></div>
     <div class="bd">
-      <div class="r"><span style="flex:1">এই মর্মে প্রত্যয়ন করা যাচ্ছে যে, ${c.V(g.name)}</span></div>
+      <div class="r"><span style="flex:1">এই মর্মে প্রত্যয়ন করা যাচ্ছে যে,<span class="f">${c.V(g.name)}</span></span></div>
       <div class="r">${fld('পিতা', g.father)}${fld('মাতা', g.mother)}</div>
       <div class="r">${fld('গ্রাম', g.vill)}${fld('ডাকঘর', g.post)}</div>
       <div class="r">${fld('উপজেলা', g.upz)}${fld('জেলা', g.dist)}</div>
       <div class="r">${fld('জন্ম তারিখ', g.dob)}${fld('রোল নং', g.roll ? toBn(g.roll) : '')}</div>
       <div class="para">${c.para}</div>
     </div>
-    <div class="sgl"><div>স্বাক্ষর: ${dots}</div><div>শ্রেণি শিক্ষকের নাম: ${dots}</div><div>তারিখ: ${esc(c.dt)}</div></div>
+    <div class="sgl"><div>তারিখ: ${esc(c.dt)}</div></div>
     <div class="sgr"><div style="height:52px"></div><div class="ln">প্রধান শিক্ষকের স্বাক্ষর ও সিল</div></div>`;
+}
+/* ---------- লেখা বেশি লম্বা হলে নিজে থেকে ছোট হওয়া (অটো-ফিট) ---------- */
+function fitCert(el){
+  try{
+    const shrink = (nodes, max, min, over) => { let fs = max; const set = v => nodes.forEach(n => n.style.fontSize = v + 'px'); set(fs); while(over() && fs > min){ fs -= 0.5; set(fs); } };
+    /* স্কুলের নাম ও ঠিকানা: এক লাইনে ধরানো */
+    const sn = el.querySelector('.hc .sn');
+    if(sn){ sn.style.whiteSpace = 'nowrap'; shrink([sn], 34, 16, () => sn.scrollWidth > sn.clientWidth + 1); }
+    el.querySelectorAll('.hc .sa').forEach(a => { a.style.whiteSpace = 'nowrap'; shrink([a], 14.5, 9, () => a.scrollWidth > a.clientWidth + 1); });
+    /* মূল লেখা: কোনো ঘর উপচে গেলে বা লেখা নিচের স্বাক্ষর অংশে নেমে গেলে ছোট হবে */
+    const bd = el.querySelector('.bd'); if(!bd) return;
+    const rows = [...bd.querySelectorAll('.r')], para = bd.querySelector('.para'), fl = [...bd.querySelectorAll('.f')];
+    const over = () => rows.some(r => r.scrollWidth > r.clientWidth + 1) || fl.some(f => f.scrollWidth > f.clientWidth + 1) || (bd.offsetTop + bd.offsetHeight > 700);
+    shrink(para ? rows.concat(para) : rows, 20.5, 12, over);
+  }catch(e){ console.error(e); }
 }
 function certEl(st, idx){
   const k = designKey(), d = document.createElement('div');
@@ -402,24 +478,31 @@ function parseDate(s){
 const F = ['name','father','mother','vill','post','upz','dist','roll','serial'];
 $('#s-result').insertAdjacentHTML('beforeend', RESULTS.map(r => `<option>${r}</option>`).join(''));
 $('#s-grade').insertAdjacentHTML('beforeend', GRADES.map(r => `<option>${r}</option>`).join(''));
-$('#s-result').addEventListener('change', e => { const i = RESULTS.indexOf(e.target.value); if(i >= 0) $('#s-grade').value = GRADES[i]; });
+$('#s-result').insertAdjacentHTML('beforeend', '<option value="__other">অন্যান্য</option>');
+function syncOther(){ const o = $('#s-result').value === '__other'; $('#s-result-other-wrap').style.display = o ? 'block' : 'none'; if(!o) $('#s-result-other').value = ''; }
+function setResultField(v){
+  v = v || '';
+  if(v && !RESULTS.includes(v)){ $('#s-result').value = '__other'; $('#s-result-other-wrap').style.display = 'block'; $('#s-result-other').value = v; }
+  else { $('#s-result').value = v; syncOther(); }
+}
+$('#s-result').addEventListener('change', e => { syncOther(); const i = RESULTS.indexOf(e.target.value); if(i >= 0) $('#s-grade').value = GRADES[i]; });
 function formStudent(){
   const st = {id: editId || ''}; F.forEach(k => st[k] = $('#s-' + k).value.trim());
   const dv = $('#s-dob').value; st.dobIso = dv; st.dob = dv ? parseDate(dv).disp : '';
-  st.result = $('#s-result').value; st.grade = $('#s-grade').value; return st;
+  st.result = $('#s-result').value === '__other' ? $('#s-result-other').value.trim() : $('#s-result').value; st.grade = $('#s-grade').value; return st;
 }
 function livePreview(){
   const wrap = $('#pvwrap'), w = wrap.clientWidth || 600, k = w / 1123, i = editId ? Math.max(0, STU.findIndex(x => x.id === editId)) : STU.length;
-  $('#pvlive').innerHTML = ''; $('#pvlive').appendChild(certEl(formStudent(), i));
+  $('#pvlive').innerHTML = ''; const _c = certEl(formStudent(), i); $('#pvlive').appendChild(_c); fitCert(_c);
   $('#pvlive').style.transform = `scale(${k})`; wrap.style.height = Math.round(794 * k) + 'px';
 }
 function setDefaults(){ $('#s-vill').value = D.vill; $('#s-post').value = D.post; $('#s-upz').value = D.upz; $('#s-dist').value = D.dist; $('#s-dob').value = '2015-01-01'; }
 function clearForm(keepAddr){
   F.forEach(k => { if(keepAddr && ['vill','post','upz','dist'].includes(k)) return; $('#s-' + k).value = ''; });
-  $('#s-dob').value = '2015-01-01'; $('#s-result').value = ''; $('#s-grade').value = '';
+  $('#s-dob').value = '2015-01-01'; setResultField(''); $('#s-grade').value = '';
   editId = null; $('#saveStu').textContent = 'Save'; livePreview();
 }
-document.querySelectorAll('#s-name,#s-father,#s-mother,#s-vill,#s-post,#s-upz,#s-dist,#s-dob,#s-roll,#s-serial,#s-result,#s-grade').forEach(el => { el.addEventListener('input', livePreview); el.addEventListener('change', livePreview); });
+document.querySelectorAll('#s-name,#s-father,#s-mother,#s-vill,#s-post,#s-upz,#s-dist,#s-dob,#s-roll,#s-serial,#s-result,#s-result-other,#s-grade').forEach(el => { el.addEventListener('input', livePreview); el.addEventListener('change', livePreview); });
 window.addEventListener('resize', livePreview);
 $('#newStu').addEventListener('click', () => clearForm(false));
 $('#saveStu').addEventListener('click', () => {
@@ -433,7 +516,7 @@ $('#saveStu').addEventListener('click', () => {
 /* ---------- তালিকা ---------- */
 function renderList(){
   $('#lt').textContent = `শিক্ষার্থী তালিকা (${toBn(STU.length)})`;
-  $('#list').innerHTML = STU.length ? STU.map((s, i) => `<div class="stu" data-id="${s.id}"><span class="no">${toBn(i + 1)}</span><div class="inf"><b>${esc(s.name)}${s.result ? `<span class="bdg">${esc(s.result)}${s.grade ? ' · ' + esc(s.grade) : ''}</span>` : ''}</b><small>পিতা: ${esc(s.father || '—')} · রোল: ${s.roll ? toBn(esc(s.roll)) : '—'}</small></div><div class="ac"><button class="btn" data-a="pv">প্রিভিউ</button><button class="btn" data-a="pdf">PDF</button><button class="btn" data-a="ed">Edit</button><button class="btn dan" data-a="del">Delete</button></div></div>`).join('') : '<div class="empty">এখনও কোনো শিক্ষার্থী নেই। ফরমে তথ্য দিয়ে Save চাপুন।</div>';
+  $('#list').innerHTML = STU.length ? STU.map((s, i) => [s, i]).reverse().map(([s, i]) => `<div class="stu" data-id="${s.id}"><span class="no">${toBn(i + 1)}</span><div class="inf"><b>${esc(s.name)}${s.result ? `<span class="bdg">${esc(s.result)}${s.grade ? ' · ' + esc(s.grade) : ''}</span>` : ''}</b></div><div class="ac"><button class="btn" data-a="pv">প্রিভিউ</button><button class="btn" data-a="pdf">PDF</button><button class="btn" data-a="ed">Edit</button><button class="btn dan" data-a="del">Delete</button></div></div>`).join('') : '<div class="empty">এখনও কোনো শিক্ষার্থী নেই। ফরমে তথ্য দিয়ে Save চাপুন।</div>';
 }
 $('#list').addEventListener('click', e => {
   const b = e.target.closest('[data-a]'); if(!b) return;
@@ -441,7 +524,7 @@ $('#list').addEventListener('click', e => {
   if(b.dataset.a === 'del'){ if(confirm(s.name + ' কে মুছবেন?')){ STU.splice(i, 1); store.set('pm_students', STU); if(editId === id) clearForm(true); renderList(); livePreview(); } }
   else if(b.dataset.a === 'ed'){
     editId = id; F.forEach(k => $('#s-' + k).value = s[k] || ''); $('#s-dob').value = s.dobIso || '';
-    $('#s-result').value = s.result || ''; $('#s-grade').value = s.grade || ''; $('#saveStu').textContent = 'Update';
+    setResultField(s.result); $('#s-grade').value = s.grade || ''; $('#saveStu').textContent = 'Update';
     livePreview(); $('#s-name').scrollIntoView({behavior:'smooth', block:'center'}); $('#s-name').focus();
   }
   else if(b.dataset.a === 'pv'){ pvId = id; openPreview(s, i); }
@@ -453,7 +536,7 @@ $('#clearAll').addEventListener('click', () => { if(STU.length && confirm('ত�
 let pvId = null;
 function openPreview(s, i){
   const dlg = $('#pv'), w = Math.min(1123, window.innerWidth * 0.92 - 32), k = w / 1123;
-  $('#pvin').innerHTML = ''; $('#pvin').appendChild(certEl(s, i));
+  $('#pvin').innerHTML = ''; const _c = certEl(s, i); $('#pvin').appendChild(_c); fitCert(_c);
   $('#pvin').style.transform = `scale(${k})`; $('#pvbox2').style.height = Math.round(794 * k) + 'px'; $('#pvbox2').style.width = Math.round(w) + 'px';
   dlg.showModal();
 }
@@ -462,7 +545,7 @@ $('#pvPdf').addEventListener('click', () => { const i = STU.findIndex(x => x.id 
 
 /* ---------- PDF ---------- */
 async function makePDF(items, filename){
-  filename = 'Primary-School-testimonial-prosongsa-potro.pdf';
+  { const nm = val('school').replace(/[\\\/:*?"<>|]+/g, ' ').replace(/\s+/g, ' ').trim(); filename = (nm || 'Primary-School-testimonial-prosongsa-potro') + '.pdf'; }
   if(!window.jspdf || !window.html2canvas){ msg('PDF লাইব্রেরি লোড হয়নি। ইন্টারনেট সংযোগ দেখে পেজ রিফ্রেশ করুন।', 'err'); return; }
   const btns = document.querySelectorAll('.btn');
   let handle = null;
@@ -477,7 +560,7 @@ async function makePDF(items, filename){
     for(let n = 0; n < items.length; n++){
       msg(`পৃষ্ঠা ${toBn(n + 1)}/${toBn(items.length)} তৈরি হচ্ছে…`);
       await new Promise(r => setTimeout(r, 0));
-      const [s, i] = items[n], el = certEl(s, i); stage.innerHTML = ''; stage.appendChild(el);
+      const [s, i] = items[n], el = certEl(s, i); stage.innerHTML = ''; stage.appendChild(el); fitCert(el);
       await Promise.all([...el.querySelectorAll('img')].map(im => im.complete ? 0 : new Promise(r => { im.onload = im.onerror = r; })));
       const cv = await html2canvas(el, {scale:2, useCORS:true, backgroundColor:DESIGNS[designKey()].bg, logging:false, width:1123, height:794, windowWidth:1123, windowHeight:794});
       if(n) doc.addPage('a4', 'landscape');
@@ -493,10 +576,30 @@ async function makePDF(items, filename){
 }
 $('#pdfAll').addEventListener('click', () => { if(!STU.length){ msg('আগে শিক্ষার্থী যোগ করুন।', 'err'); return; } makePDF(STU.map((s, i) => [s, i]), 'protyayon-patra-sob.pdf'); });
 $('#pdfOne').addEventListener('click', () => { const st = formStudent(), i = editId ? Math.max(0, STU.findIndex(x => x.id === editId)) : STU.length; makePDF([[st, i]], (st.name || 'protyayon-patra') + '.pdf'); });
-$('#pdfBlank').addEventListener('click', () => makePDF([[null, 0]], 'protyayon-patra-khali.pdf'));
+
+$('#mainFile').addEventListener('click', () => {
+  const data = {id: 'm' + Date.now(), settings: S, students: STU};
+  const doc = new DOMParser().parseFromString(PRISTINE, 'text/html');
+  const prev = doc.getElementById('mainData'); if(prev) prev.remove();
+  if(!doc.querySelector('base')){ const b = doc.createElement('base'); b.href = 'https://toworkbd.github.io/testimonial-design-template/'; doc.head.insertBefore(b, doc.head.firstChild); }
+  const j = doc.createElement('script'); j.type = 'application/json'; j.id = 'mainData'; j.textContent = JSON.stringify(data).replace(/</g, '\\u003c'); doc.head.appendChild(j);
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['<!DOCTYPE html>\n' + doc.documentElement.outerHTML], {type: 'text/html;charset=utf-8'}));
+  const nm = val('school').replace(/[\\\/:*?"<>|]+/g, ' ').trim();
+  a.download = (nm || 'school') + ' - Main File.html';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+});
 
 /* ---------- শুরু ---------- */
-(async () => { hasMy = await registerMyFont(); await prepLogos(); buildSettings(); setDefaults(); renderList(); livePreview(); })();
+(async () => {
+  if(MAIN){
+    if(MAIN.settings){ S = MAIN.settings; store.set('pm_settings', S); }
+    try{ if(localStorage.getItem('pm_students') === null){ STU = MAIN.students || []; store.set('pm_students', STU); } }catch(e){ STU = MAIN.students || []; }
+  }
+  hasMy = await registerMyFont(); await prepLogos(); buildSettings(); setDefaults(); renderList(); livePreview();
+  try{ if(document.fonts){ document.fonts.addEventListener('loadingdone', () => livePreview()); document.fonts.ready.then(() => livePreview()); } }catch(e){}
+})();
 </script>
 </body>
 </html>
