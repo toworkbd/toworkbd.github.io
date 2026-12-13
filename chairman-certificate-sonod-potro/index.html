@@ -12,6 +12,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="../favicon-192.png">
 <link rel="shortcut icon" href="../favicon.ico">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;family=Noto+Sans+Bengali:wght@400;700&amp;display=swap">
 <style>
 :root{--brand:#2f4fd8;--ink:#0f172a;--mut:#64748b;--line:#e2e8f0;--bg:#f6f8fc}
 *{box-sizing:border-box}
@@ -30,15 +31,30 @@ main{max-width:1000px;margin:0 auto;padding:16px}
 .card.soon{opacity:.6;cursor:default}
 .card .tag{position:absolute;top:8px;right:8px;font-size:11px;background:#eef2ff;color:var(--brand);padding:2px 8px;border-radius:999px;font-weight:700}
 footer{text-align:center;color:var(--mut);font-size:13px;padding:26px}
+/* উপরের অংশ: Testimonial পেজের মতো */
+body{background:linear-gradient(180deg,#d3e3f4 0,#C2D7EC 360px);background-attachment:fixed;font-family:"Inter","Noto Sans Bengali",system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+header.hero{text-align:center;padding:34px 16px 10px}
+.hlogo{display:inline-block;margin-bottom:10px}.hlogo img{height:60px;width:auto;display:block}
+.hero h1{margin:0;font-size:clamp(26px,4.6vw,40px);font-weight:800;letter-spacing:-.03em;line-height:1.12}
+.hero p{margin:10px auto 0;color:#5b6478;font-size:15.5px}
+main{padding-top:22px}
+.back{padding:0;margin:0}.back a{display:inline-block;margin:0 0 10px}.back a:hover{text-decoration:underline}
+.mq{position:sticky;top:0;z-index:1000;display:block;overflow:hidden;white-space:nowrap;padding:5px 0;color:#c81e1e;background:none;font-weight:700;font-size:20px;text-decoration:none;text-align:left}
+.mq span{display:inline-block;padding-left:100%;animation:mq 26s linear infinite}
+.mq:hover span{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-100%)}}
+@media print{.mq{display:none}}
 </style>
 </head>
 <body>
-<div class="back"><a href="../index.html">&larr; সব টুলস</a></div>
 <header class="hero">
+  <a class="hlogo" href="../index.html" aria-label="Home"><img src="../logo.png" width="107" height="60" alt="To Work BD logo"></a>
   <h1>চেয়ারম্যান সনদপত্র নমুনা</h1>
   <p>যে সনদটি দরকার সেটি বেছে নিন, তথ্য দিন এবং A4 PDF নামান। একবার তথ্য লিখলে সব সনদে একসাথে বসে যাবে (ওয়ারিশ সনদ, মৃত্যু সনদ ও অভিভাবকের সম্মতিপত্র বাদে, এই তিনটি আলাদাভাবে কাজ করে)।</p>
 </header>
+<div class="mq noprint"><span><a href="https://chromewebstore.google.com/detail/all-job-form-auto-filler/mimopbkpobmlnfilfhlclpeiediabpeg" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">সকল চাকুরির আবেদন করুন ১ক্লিকে ১ মিনিটে ..........</a><i style="display:inline-block;width:200px"></i><a href="https://chat.whatsapp.com/DbxIYNaLkVB821ZOYpOAbb" target="_blank" rel="noopener" style="color:#1d4ed8;text-decoration:none">আমাদের WhatsApp গ্রুপে Join করুন....</a></span></div>
 <main>
+  <div class="back"><a href="../index.html">&larr; সব টুলস</a></div>
   <div class="grid">
     <a class="card live" href="chairman-certificate-sonod-potro.html"><div class="ic">📜</div><h3>চারিত্রিক সনদপত্র</h3></a>
     <a class="card live" href="unmarried-certificate-sonod-potro.html"><div class="ic">📜</div><h3>অবিবাহিত সনদপত্র</h3></a>
