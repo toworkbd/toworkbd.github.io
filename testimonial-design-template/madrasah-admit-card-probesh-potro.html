@@ -72,7 +72,7 @@ input:focus{outline:2px solid var(--brand);outline-offset:0;border-color:transpa
 .rows{margin-top:14px;position:relative}
 .ln{display:flex;gap:8px;align-items:flex-end;height:36px;font-size:18px;white-space:nowrap}
 .f{flex:1;min-width:0;overflow:hidden;border-bottom:1.5px dotted #333;font-weight:700;padding:0 8px;height:30px;line-height:28px}
-.sign{position:absolute;left:22px;right:22px;bottom:30px;display:flex;justify-content:space-between;font-size:15px}
+.sign{position:absolute;left:22px;right:22px;bottom:54px;display:flex;justify-content:space-between;font-size:15px}
 .sign span{width:170px;text-align:center;border-top:1px solid #222}
 .rule{position:absolute;left:0;right:0;bottom:5px;text-align:center;font-size:13px}
 /* সাজসজ্জা */
@@ -216,6 +216,7 @@ function fill(card,d){
   card.querySelectorAll('[data-k]').forEach(function(e){var k=e.getAttribute('data-k');e.textContent=k in c?c[k]:k==='dob'?fmtDate(d.dob):k==='roll'||k==='reg'?toBn(d[k]||''):d[k]||''});
   var female=d.type==='f'||(!d.type&&/মহিলা|বালিকা/.test(d.madrasa||''));
   card.querySelector('.photo').style.display=female?'none':'';
+  card.querySelector('[data-k="center"]').parentNode.style.display=d.center?'':'none';
 }
 function build(page,list){
   page.innerHTML=list.map(function(){return CARD}).join('');
