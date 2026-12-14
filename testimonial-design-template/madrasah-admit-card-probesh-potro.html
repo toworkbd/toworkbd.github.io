@@ -59,21 +59,55 @@ input:focus{outline:2px solid var(--brand);outline-offset:0;border-color:transpa
 .page .card+.card{top:561px;border-top:1.5px dashed #777}
 .in{height:100%;border:3px double var(--c);outline:2px solid var(--s);outline-offset:3px;padding:8px 22px;position:relative;font-family:"SutonnyMJ Unicode","Hind Siliguri",sans-serif;color:#111}
 .wm{position:absolute;left:50%;top:58%;width:230px;height:230px;transform:translate(-50%,-50%);object-fit:contain;opacity:.08}
-.clogo{position:absolute;left:14px;top:66px;width:76px;height:76px;object-fit:contain}
+.clogo{position:absolute;left:14px;top:52px;width:76px;height:76px;object-fit:contain}
 .clogo{display:flex;align-items:center;justify-content:center;font-size:15px;color:#555}.clogo img{width:100%;height:100%;object-fit:contain}.clogo.empty{border:1.5px dashed #555}
 .fit{white-space:nowrap;overflow:hidden;text-align:center}
 .ar{font-family:"Amiri","Traditional Arabic",serif;font-size:25px;font-weight:700;line-height:40px}
 .bn{font-size:28px;font-weight:700;color:var(--c);line-height:38px}
 .ad{text-align:center;font-size:15px;line-height:20px}
-.pill{width:max-content;margin:6px auto 0;background:var(--c);color:#fff;font-size:24px;font-weight:700;padding:0 30px;line-height:38px;border-radius:8px}
-.ex{font-size:18px;font-weight:700;line-height:30px;margin:0 100px}
-.photo{position:absolute;right:16px;top:100px;width:88px;height:104px;border:1.5px dashed #555;display:flex;align-items:center;justify-content:center;font-size:15px;color:#555;background:#fff}
+.pill{width:max-content;margin:6px auto 0;background:var(--c);color:#fff;font-size:21px;font-weight:700;padding:0 26px;line-height:27px;border-radius:6px}
+.ex{font-size:18px;font-weight:700;line-height:30px;margin:12px 190px 0}
+.photo{position:absolute;left:16px;top:132px;width:72px;height:82px;border:1.5px dashed #555;display:flex;align-items:center;justify-content:center;font-size:15px;color:#555;background:#fff}
+.ids{position:absolute;right:16px;top:118px;width:180px}.ids .ln{height:42px}
 .rows{margin-top:14px;position:relative}
 .ln{display:flex;gap:8px;align-items:flex-end;height:36px;font-size:18px;white-space:nowrap}
 .f{flex:1;min-width:0;overflow:hidden;border-bottom:1.5px dotted #333;font-weight:700;padding:0 8px;height:30px;line-height:28px}
 .sign{position:absolute;left:22px;right:22px;bottom:30px;display:flex;justify-content:space-between;font-size:15px}
 .sign span{width:170px;text-align:center;border-top:1px solid #222}
 .rule{position:absolute;left:0;right:0;bottom:5px;text-align:center;font-size:13px}
+/* সাজসজ্জা */
+.page:not(.plain) .in{background:#fff}
+.page:not(.plain) .cn{position:absolute;width:34px;height:34px;border:0 solid var(--s)}
+.page:not(.plain) .cn.c1{left:5px;top:5px;border-width:5px 0 0 5px}
+.page:not(.plain) .cn.c2{right:5px;top:5px;border-width:5px 5px 0 0}
+.page:not(.plain) .cn.c3{left:5px;bottom:5px;border-width:0 0 5px 5px}
+.page:not(.plain) .cn.c4{right:5px;bottom:5px;border-width:0 5px 5px 0}
+.page:not(.plain) .ar{color:var(--c)}
+.page:not(.plain) .bn{text-shadow:1px 1px 0 #eadfb8}
+.page:not(.plain) .dv{height:2px;margin:3px 210px 0;background:var(--s);position:relative}
+.page:not(.plain) .dv b{position:absolute;left:50%;top:-4px;width:10px;height:10px;margin-left:-5px;background:var(--c);border:1px solid var(--s);transform:rotate(45deg)}
+.page:not(.plain) .pill{border:2px solid var(--s);border-radius:20px;letter-spacing:.5px}
+.page:not(.plain) .ex{color:var(--c)}
+.page:not(.plain) .ln{color:var(--c);font-weight:700}
+.page:not(.plain) .f{color:#111;border-bottom:1.5px dotted var(--c)}
+.page:not(.plain) .ids .f{border:1.5px solid var(--c);border-radius:6px;background:#fff;text-align:center}
+.page:not(.plain) .clogo.empty,.page:not(.plain) .photo{border-radius:8px;border-color:var(--c)}
+.page:not(.plain) .sign{color:var(--c);font-weight:700}
+.page:not(.plain) .sign span{border-top:1.5px solid var(--c)}
+.page:not(.plain) .rule{left:48px;right:48px;bottom:5px;background:var(--c);color:#fff;border-radius:12px;line-height:20px}
+.page.plain .cn,.page.plain .dv{display:none}
+/* মডেল ৩: রঙিন ব্যাকগ্রাউন্ড */
+.hb{display:none}
+.page.m3 .hb{display:block;position:absolute;left:0;right:0;top:0;height:128px;background:var(--c)}
+.page.m3 .in{background:#fbf6e6}
+.page.m3 .ar,.page.m3 .bn,.page.m3 .ad{position:relative;color:#fff;text-shadow:none}
+.page.m3 .clogo{color:#fff}.page.m3 .clogo.empty{border-color:#fff}
+.page.m3 .photo{background:#fff}
+.page.d4:not(.plain) .in,.page.d5:not(.plain) .in{background:linear-gradient(180deg,#fbf6e6 0,#fff 190px)}
+.dsel .t4{border-color:#c8961a;box-shadow:inset 0 0 0 5px #065f46;background:#fbf6e6}
+.page.d5:not(.plain) .rule,.page.d6:not(.plain) .rule{background:none;color:var(--c);font-weight:700}
+.dsel .t5{border-color:#c8961a;box-shadow:inset 0 0 0 2px #065f46;background:#fbf6e6}
+.dsel .t6{border-color:#c8961a;box-shadow:inset 0 0 0 2px #065f46;background:#fff}
 .exp{position:fixed;left:-20000px;top:0;pointer-events:none}
 .scaler{max-width:640px;margin:0 auto}
 /* ===== ডিজাইন বাছাই (ছোট থাম্বনেইল) ===== */
@@ -124,7 +158,8 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:26px;border-top
 <header class="hero">
   <a class="hlogo" href="../index.html" aria-label="Home"><img src="../logo.png" width="96" height="54" alt="To Work BD logo"></a>
   <h1>প্রবেশ পত্র</h1>
-  <div class="drow"><div class="dsel" id="dsel" role="group" aria-label="প্রবেশ পত্রের ডিজাইন"><button type="button" data-d="1" class="on" aria-label="ডিজাইন ১"><i class="t1"></i>ডিজাইন ১</button><button type="button" data-d="2" aria-label="ডিজাইন ২"><i class="t2"></i>ডিজাইন ২</button><button type="button" data-d="3" aria-label="ডিজাইন ৩"><i class="t3"></i>ডিজাইন ৩</button></div>
+  <div class="drow"><div class="actions three" id="models" style="margin-bottom:8px"><button type="button" class="btn sec" data-m="1">মডেল ১</button><button type="button" class="btn sec" data-m="2">মডেল ২</button><button type="button" class="btn sec" data-m="3">মডেল ৩</button></div>
+<div class="dsel" id="dsel" role="group" aria-label="প্রবেশ পত্রের ডিজাইন"><button type="button" data-d="1" class="on" aria-label="ডিজাইন ১"><i class="t1"></i>ডিজাইন ১</button><button type="button" data-d="2" aria-label="ডিজাইন ২"><i class="t2"></i>ডিজাইন ২</button><button type="button" data-d="3" aria-label="ডিজাইন ৩"><i class="t3"></i>ডিজাইন ৩</button><button type="button" data-d="4" aria-label="ডিজাইন ৪"><i class="t4"></i>ডিজাইন ৪</button><button type="button" data-d="5" aria-label="ডিজাইন ৫"><i class="t5"></i>ডিজাইন ৫</button><button type="button" data-d="6" aria-label="ডিজাইন ৬"><i class="t6"></i>ডিজাইন ৬</button></div>
 </div>
   
 </header>
@@ -167,7 +202,7 @@ var $=function(id){return document.getElementById(id)};
 var bn='০১২৩৪৫৬৭৮৯';
 function toBn(s){return String(s).replace(/[0-9]/g,function(d){return bn[d]})}
 function fmtDate(v){if(!v)return'';var p=v.split('-');return toBn(p[2]+'/'+p[1]+'/'+p[0])}
-var CARD='<div class="card"><div class="in"><img class="wm" data-logo alt=""><div class="clogo"><img data-logo alt=""><span>লোগো</span></div><div class="fit ar" dir="rtl" data-k="mnamear"></div><div class="fit bn" data-k="mname"></div><div class="ad" data-k="mest"></div><div class="ad" data-k="maddr"></div><div class="pill">প্রবেশ পত্র</div><div class="fit ex" data-k="exam"></div><div class="photo">ছবি</div><div class="rows"><div class="ln">রোল নং:<span class="f" data-k="roll"></span>রেজি. নং:<span class="f" data-k="reg"></span></div><div class="ln">পরীক্ষার্থীর নাম:<span class="f" data-k="student"></span></div><div class="ln">পিতার নাম:<span class="f" data-k="father"></span>মাতার নাম:<span class="f" data-k="mother"></span></div><div class="ln">মাদ্\u200cরাসার নাম:<span class="f" data-k="madrasa"></span></div><div class="ln">জামাত:<span class="f" data-k="class"></span>জন্ম তারিখ:<span class="f" data-k="dob"></span></div><div class="ln">কেন্দ্র:<span class="f" data-k="center"></span></div></div><div class="sign"><span>পরীক্ষার্থীর স্বাক্ষর</span><span>মুহতামিমের স্বাক্ষর</span><span>পরীক্ষা নিয়ন্ত্রক</span></div><div class="rule">পরীক্ষার হলে প্রবেশ পত্র অবশ্যই সঙ্গে আনতে হবে।</div></div></div>';
+var CARD='<div class="card"><div class="in"><i class="hb"></i><i class="cn c1"></i><i class="cn c2"></i><i class="cn c3"></i><i class="cn c4"></i><img class="wm" data-logo alt=""><div class="clogo"><img data-logo alt=""><span>লোগো</span></div><div class="fit ar" dir="rtl" data-k="mnamear"></div><div class="fit bn" data-k="mname"></div><div class="ad" data-k="mest"></div><div class="ad" data-k="maddr"></div><div class="dv"><b></b></div><div class="pill">প্রবেশ পত্র</div><div class="fit ex" data-k="exam"></div><div class="photo">ছবি</div><div class="ids"><div class="ln">রোল নং:<span class="f" data-k="roll"></span></div><div class="ln">রেজি. নং:<span class="f" data-k="reg"></span></div></div><div class="rows"><div class="ln">পরীক্ষার্থীর নাম:<span class="f" data-k="student"></span></div><div class="ln">পিতার নাম:<span class="f" data-k="father"></span>মাতার নাম:<span class="f" data-k="mother"></span></div><div class="ln">মাদ্\u200cরাসার নাম:<span class="f" data-k="madrasa"></span></div><div class="ln">জামাত:<span class="f" data-k="class"></span>জন্ম তারিখ:<span class="f" data-k="dob"></span></div><div class="ln">কেন্দ্র:<span class="f" data-k="center"></span></div></div><div class="sign"><span>পরীক্ষার্থীর স্বাক্ষর</span><span>মুহতামিমের স্বাক্ষর</span><span>পরীক্ষা নিয়ন্ত্রক</span></div><div class="rule">পরীক্ষার হলে প্রবেশ পত্র অবশ্যই সঙ্গে আনতে হবে।</div></div></div>';
 var SK=['student','father','mother','madrasa','class','dob','roll','reg','center','type'];
 function formData(){var d={};SK.forEach(function(k){d[k]=$('i_'+k).value.trim()});return d}
 function setLogo(root){
@@ -200,8 +235,17 @@ $('i_logo').addEventListener('change',function(e){
 $('logoClear').addEventListener('click',function(){logo='';render()});
 window.addEventListener('resize',scale);
 var DKEY='admit_design'+(MAIN?'_'+MAIN.id:'');
+var model=null;
+function getModel(){ if(model===null){try{model=+localStorage.getItem('admit_model')||2}catch(e){model=2}} return model; }
+function modelClass(){var m=getModel();return m===1?' plain':m===3?' m3':''}
+function markModel(){document.querySelectorAll('#models button').forEach(function(b){var on=+b.getAttribute('data-m')===getModel();b.style.outline=on?'3px solid #065f46':'';b.setAttribute('aria-pressed',on)})}
+document.querySelectorAll('#models button').forEach(function(b){b.addEventListener('click',function(){
+  model=+b.getAttribute('data-m'); try{localStorage.setItem('admit_model',model)}catch(e){}
+  if($('page').matches('.d4,.d5,.d6'))setDesign(1);
+  $('page').classList.toggle('plain',model===1); $('page').classList.toggle('m3',model===3); markModel(); render();
+})});
 function setDesign(n){
-  n=(n>=1&&n<=3)?n:1; $('page').className='page d'+n;
+  n=(n>=1&&n<=6)?n:1; $('page').className='page d'+n+(n>=4?'':modelClass()); markModel();
   document.querySelectorAll('#dsel button').forEach(function(b){b.classList.toggle('on',+b.getAttribute('data-d')===n)});
   try{localStorage.setItem(DKEY,String(n))}catch(e){}
   render(); scale();
