@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>শ্রেষ্ঠ শিক্ষার্থী পুরস্কার | To Work BD</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;700&family=Noto+Serif+Bengali:wght@400;700&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#c2d7ec;color:#0f172a;font-family:"Noto Sans Bengali",system-ui,sans-serif}
+header,main{max-width:1180px;margin:0 auto;padding:12px}header a{color:#2f4fd8;font-weight:700;text-decoration:none}h1{margin:6px 0;font-size:26px;text-align:center}
+main{display:grid;grid-template-columns:330px minmax(0,1fr);gap:16px;align-items:start}@media(max-width:800px){main{grid-template-columns:minmax(0,1fr)}}
+.form{background:#fff;border-radius:14px;padding:14px}label{display:block;font-size:13.5px;font-weight:700;margin-top:8px}
+input,select,textarea{width:100%;font:inherit;font-size:14px;padding:7px;border:1px solid #cbd5e1;border-radius:8px;font-weight:400}
+button{width:100%;margin-top:14px;padding:11px;border:0;border-radius:10px;background:#2f4fd8;color:#fff;font:700 16px inherit;cursor:pointer}
+#wrap{overflow:hidden}
+#cert{width:297mm;height:210mm;background:#fff;padding:10mm;transform-origin:0 0;--c:#b45309;font-family:"Noto Serif Bengali",serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.fr{height:100%;border:2.5mm double var(--c);padding:10mm 18mm;display:flex;flex-direction:column;text-align:center}
+.d2{--c:#1e40af}.d2 .fr{border:1.2mm solid var(--c);outline:.4mm solid var(--c);outline-offset:2mm}
+.d3{--c:#047857}.d3 .fr{border:0;border-top:6mm solid var(--c);border-bottom:6mm solid var(--c);background:#f6fbf8}
+#logo{height:24mm;margin:0 auto;display:none}.sn{font-size:30pt;font-weight:700;color:var(--c)}.ad{font-size:13pt}
+.tt{margin:7mm auto 6mm;font-size:21pt;font-weight:700;border:.6mm solid var(--c);border-radius:99px;padding:1mm 10mm}
+#body{margin-top:4mm;font-size:16pt;line-height:2.7;word-spacing:1.5mm;text-align:justify;text-align-last:center}#body b{color:var(--c);border-bottom:.3mm dotted #64748b;padding:0 2mm}
+.sg{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;font-size:13pt}.sg span{border-top:.3mm solid #334155;min-width:55mm;padding-top:1mm}
+@page{size:A4 landscape;margin:0}
+@media print{body{background:#fff}header,h1,.form{display:none}main{display:block;padding:0;margin:0;max-width:none}#wrap{height:auto!important;overflow:visible}#cert{transform:none!important}}
+</style></head><body>
+<header><a href="index.html">← সব ডিজাইন</a></header><h1>শ্রেষ্ঠ শিক্ষার্থী পুরস্কার</h1>
+<main><div class="form" id="f">
+<label>ডিজাইন<select id="design"><option value="d1">সোনালি</option><option value="d2">নীল</option><option value="d3">সবুজ</option></select></label>
+<label>লোগো<input type="file" id="file" accept="image/*"></label>
+<div id="fields"></div>
+<label>সনদের লেখা<textarea id="text" rows="7">{year} শিক্ষাবর্ষে লেখাপড়া, আচরণ ও শৃঙ্খলায় অসাধারণ কৃতিত্বের জন্য {class} শ্রেণির শিক্ষার্থী {name} (রোল: {roll}), পিতা: {father}, মাতা: {mother}-কে শ্রেষ্ঠ শিক্ষার্থী হিসেবে মনোনীত করে এই পুরস্কার প্রদান করা হলো।</textarea></label>
+<button onclick="window.print()">PDF নামান / প্রিন্ট করুন</button></div>
+<div id="wrap"><div id="cert"><div class="fr"><img id="logo" alt=""><div class="sn" data-k="school"></div><div class="ad" data-k="address"></div><div class="tt">শ্রেষ্ঠ শিক্ষার্থী পুরস্কার</div><div id="body"></div>
+<div class="sg"><div>তারিখ: <b data-k="date"></b></div><span data-k="sign1"></span><span data-k="sign2"></span></div></div></div></div></main>
+<script>
+const F=[["school","বিদ্যালয়ের নাম","আদর্শ উচ্চ বিদ্যালয়"],["address","ঠিকানা","ময়মনসিংহ"],["name","শিক্ষার্থীর নাম",""],["father","পিতার নাম",""],["mother","মাতার নাম",""],["class","শ্রেণি",""],["roll","রোল",""],["year","সাল","২০২৬"]].concat([],[["date","তারিখ",""],["sign1","বাম পাশের স্বাক্ষর","শ্রেণি শিক্ষক"],["sign2","ডান পাশের স্বাক্ষর","প্রধান শিক্ষক"]]);
+const $=i=>document.getElementById(i);
+F.forEach(([k,l,d])=>{const x=document.createElement('label');x.textContent=l;const i=document.createElement('input');i.id='i_'+k;i.value=d;x.append(i);$('fields').append(x)});
+const val=k=>{const e=$('i_'+k);return e?e.value.trim():''};
+function draw(){
+ document.querySelectorAll('[data-k]').forEach(e=>e.textContent=val(e.dataset.k));
+ $('body').replaceChildren(...$('text').value.split(/\{(\w+)\}/).map((p,n)=>{if(!(n%2))return document.createTextNode(p);const b=document.createElement('b');b.textContent=val(p)||'\u00a0'.repeat(14);return b}));
+ $('cert').className=$('design').value;fit()}
+function fit(){const c=$('cert'),s=Math.min(1,$('wrap').clientWidth/c.offsetWidth);c.style.transform='scale('+s+')';$('wrap').style.height=c.offsetHeight*s+'px'}
+$('f').addEventListener('input',draw);
+$('file').onchange=e=>{const f=e.target.files[0];if(f){$('logo').src=URL.createObjectURL(f);$('logo').style.display='block'}};
+addEventListener('resize',fit);draw();
+</script></body></html>
