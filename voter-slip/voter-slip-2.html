@@ -7,8 +7,9 @@
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <style>
+@font-face{font-family:"SutonnyOMJ";src:local("SutonnyOMJ"),local("Sutonny OMJ"),local("SutonnyOMJ Regular")}
 *{box-sizing:border-box}
-body{margin:0;background:#C2D7EC;color:#0f172a;font-family:"Noto Sans Bengali","Nirmala UI","Kalpurush",system-ui,sans-serif;line-height:1.45}
+body{margin:0;background:#C2D7EC;color:#0f172a;font-family:"SutonnyOMJ","Sutonny OMJ","Noto Sans Bengali","Nirmala UI","Kalpurush",system-ui,sans-serif;line-height:1.45}
 .ui{max-width:760px;margin:auto;padding:16px}
 h1{font-size:26px;margin:8px 0}
 .box{background:#fff;border-radius:14px;padding:16px;margin-bottom:12px}
@@ -18,66 +19,73 @@ input,select,textarea{display:block;width:100%;font:inherit;margin-top:4px;paddi
 input[type=checkbox]{display:inline;width:auto;margin-right:6px}
 button{font:inherit;font-weight:700;border:0;border-radius:99px;padding:10px 22px;background:#2f4fd8;color:#fff;cursor:pointer;margin:4px 6px 0 0}
 #out{overflow-x:auto;padding:0 8px 24px}
-.sheet{width:194mm;height:280mm;margin:0 auto 10px;background:#fff;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(2,140mm)}
-.slip{padding:1mm;overflow:hidden;color:#000;border:1px dashed #999;display:flex}
-.card{flex:1;min-width:0;display:flex;flex-direction:column;border:.5mm solid #000;background:#fff;line-height:1.25;font-weight:700}
-.top{position:relative;height:81mm;flex:none;border-bottom:.5mm solid #000;text-align:center;overflow:hidden}
-.top>div,.top>img{position:absolute}
-.pill{display:inline-block;border:.4mm solid #000;border-radius:9mm;background:#fff;padding:0 3mm;font-size:9pt;white-space:nowrap}
-.inv{left:0;right:0;top:.3mm}
-.h1{left:1mm;right:1mm;top:5.5mm;height:8mm;font-size:17pt;white-space:nowrap}
-.h2{left:1mm;right:1mm;top:13.5mm;height:7mm;font-size:13.5pt;white-space:nowrap}
-.post{left:28mm;right:2mm;top:21mm;height:7mm;background:#000;color:#fff;font-size:13pt;line-height:7mm;white-space:nowrap;clip-path:polygon(0 0,100% 0,95% 50%,100% 100%,0 100%,5% 50%)}
-.ttl{left:39mm;top:29mm;font-size:10pt}
-.nm{left:36mm;right:1mm;top:34mm;height:10mm;line-height:10mm;background:#000;color:#fff;border-radius:4mm;font-size:14pt;white-space:nowrap}
-.top>.ph{z-index:0}
-.top>div,.top>.sy{z-index:1}
-.ph{left:0;bottom:0;width:48mm;height:58mm;object-fit:contain;object-position:left bottom}
-.vote{left:39mm;width:31mm;top:50mm;font-size:15pt;line-height:1.3}
-.sy{right:1mm;top:45mm;width:25mm;height:31mm;object-fit:contain}
-.lbl{right:14mm;bottom:.4mm}
-.info{flex:1;min-height:0;margin:1mm 1.5mm;padding:1mm 2mm;border:.4mm solid #000;display:flex;flex-direction:column;justify-content:space-evenly;font-size:8.5pt;font-weight:400}
-.info div{display:flex;gap:1mm}
-.info strong{min-width:0}
-.info i{flex:1;border-bottom:1px dotted #000}
-.info img.cell{width:100%;height:100%;object-fit:contain}
-.ft{flex:none;min-height:7mm;background:#000;color:#fff;text-align:center;font-size:8pt;padding:.5mm 1mm;display:flex;flex-direction:column;justify-content:center}
+.sheet{margin:0 auto 10px;background:#fff;display:grid;align-content:start}
+.slip{width:97mm;height:140mm;padding:1mm;overflow:hidden;color:#000;border:1px dashed #999;display:flex}
+.card{flex:1;min-width:0;display:flex;flex-direction:column;border:.4mm solid #000;background:#fff;overflow:hidden;font-size:8pt;line-height:1.3}
+.top{position:relative;height:87mm;flex:none;border-bottom:.4mm solid #000}
+.hd{position:relative;z-index:2;text-align:center;padding-bottom:1.3mm;border-bottom:.5mm solid #e3bb4f}
+.god{display:inline-block;margin-top:1.8mm;border:.4mm solid #000;border-radius:99mm;padding:.1mm 3.4mm;font-weight:700;font-size:8pt;white-space:nowrap;line-height:1.35}
+.h1,.h2{font-weight:900;line-height:1.1;white-space:nowrap;overflow:hidden;padding:0 1mm}
+.h1{margin-top:1mm;color:#0a4d2e;text-shadow:0 .25mm 0 #fff}
+.h2{color:#c4161c;text-shadow:0 .25mm 0 #fff}
+.pb{text-align:center;margin-top:1.2mm}
+.pb span{display:inline-block;min-width:60mm;background:linear-gradient(90deg,#0a4d2e,#14864f 50%,#0a4d2e);color:#fff;font-weight:900;text-align:center;padding:.9mm 7mm;clip-path:polygon(0 0,100% 0,93% 100%,7% 100%);white-space:nowrap;line-height:1.35}
+.ph{position:absolute;left:.8mm;bottom:0;width:46mm;height:53mm;object-fit:cover;object-position:center top;z-index:1}
+.rt{position:absolute;left:41mm;right:1.6mm;top:36mm;bottom:6mm;display:flex;flex-direction:column;z-index:2}
+.slg{font-size:8.5pt;font-weight:700;text-align:center;line-height:1.2;margin:0 0 1mm 6.5mm;padding:.5mm 2mm;border-radius:2mm;background:linear-gradient(90deg,#fff3c4,#ffe39a);border:.3mm solid #e3bb4f}
+.nm{background:linear-gradient(90deg,#0a4d2e,#14864f 50%,#0a4d2e);border:.3mm solid #e3bb4f;color:#fff;border-radius:99mm;text-align:center;font-weight:900;padding:1mm 2mm;white-space:nowrap;overflow:hidden;line-height:1.35}
+.mk{flex:1;min-height:0;display:flex;align-items:center;gap:1mm;margin-top:1mm}
+.mt{flex:1;min-width:0;text-align:center;font-weight:900;line-height:1.25}
+.sy{width:22mm;height:100%;max-height:30mm;flex:none;object-fit:contain}
+.vt{position:absolute;left:68%;bottom:1mm;transform:translateX(-50%);z-index:3;background:#fff;border:.35mm solid #000;border-radius:99mm;padding:.1mm 3mm;font-weight:700;font-size:7.5pt;white-space:nowrap;line-height:1.35}
+.vi{flex:1;min-height:0;margin:1.6mm;background:#fff;padding:1.5mm 2.5mm;border:.5mm solid #000;box-shadow:inset 0 0 0 .7mm #fff,inset 0 0 0 1.1mm #000;font-size:8.5pt;display:flex;flex-direction:column;justify-content:space-evenly}
+.vi div{display:flex;gap:1mm;white-space:nowrap;overflow:hidden}
+.vi i{flex:1;border-bottom:1px dotted #000}
+.vi img.cell{width:100%;height:100%;object-fit:contain}
+.bar{flex:none;height:8.5mm;background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2740%27 height=%2740%27 viewBox=%270 0 40 40%27%3E%3Cg fill=%27none%27 stroke=%27%23ffffff%27 stroke-opacity=%27.18%27 stroke-width=%27.8%27%3E%3Cpath d=%27M20 2L38 20L20 38L2 20Z%27/%3E%3Crect x=%278%27 y=%278%27 width=%2724%27 height=%2724%27/%3E%3Ccircle cx=%2720%27 cy=%2720%27 r=%274%27/%3E%3C/g%3E%3C/svg%3E") 0 0/7mm 7mm,linear-gradient(90deg,#0a4d2e,#14864f 50%,#0a4d2e);border-top:.5mm solid #e3bb4f;color:#fff;font-weight:700;font-size:7.5pt;text-align:center;display:flex;flex-direction:column;justify-content:center;line-height:1.3;overflow:hidden}
+#demo{overflow-x:auto;margin-bottom:12px}
+#demo{zoom:.85}
+#demo .slip{margin:auto;background:#fff;border:0}
 #pv{max-width:100%;border:1px solid #cbd5e1;margin-top:8px}
+.row{display:flex;gap:12px;align-items:flex-end}
+.row .grow{flex:0 1 340px;min-width:0;font-size:12px}
+.row .grow input{padding:3px 6px;font-size:12px;margin-top:2px}
+.bwl{flex:none;white-space:nowrap;padding:4px 0;font-size:13px}
+.row2{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr 1.7fr;gap:10px;align-items:end}
+.blankbox strong{display:block;font-size:14px;white-space:nowrap}
+.brow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:4px}
+.brow input{width:80px;margin:0;flex:none}
+.brow button{margin:0;padding:9px 16px;white-space:nowrap}
+@media(max-width:520px){.row2{grid-template-columns:1fr}}
 [hidden]{display:none!important}
 .bw{filter:grayscale(1)}
 .slip{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 @page{size:A4;margin:8mm}
-@media print{body{background:#fff}.ui{display:none}#out{padding:0;overflow:visible}.sheet{margin:0;break-after:page}.sheet:last-child{break-after:auto}}
+@media print{body{background:#fff}.ui{display:none}#out{padding:0;overflow:visible}.sheet{margin:0 auto;break-after:page}.sheet:last-child{break-after:auto}}
 </style>
 </head>
 <body>
 <div class="ui">
-<a href="../index.html">← হোম</a>
+<a href="index.html">← হোম</a>
 <h1>ভোটার স্লিপ তৈরি</h1>
+<p>মডেল (নমুনা তথ্য):</p>
+<div id="demo"></div>
 <div class="box">
-<label>১. ভোটার তালিকা (PDF, Excel বা CSV)<input type="file" id="file" accept=".pdf,.xlsx,.xls,.csv"></label>
-<div id="pdfbox" hidden><label><input type="checkbox" id="auto" checked>ঘর স্বয়ংক্রিয়ভাবে খুঁজুন</label><p>স্বয়ংক্রিয়ভাবে না মিললে টিক তুলে নিচের সংখ্যা বদলান। লাল দাগগুলো যেন প্রতিটি ভোটারের ঘরের সীমানায় পড়ে, সেভাবে সংখ্যা বদলান। শিরোনাম ও নিচের অংশ দাগের বাইরে রাখুন।</p><div class="g"><label>পাশাপাশি ঘর<input type="number" id="cols" value="3" min="0" step="any"></label><label>উপর-নিচে ঘর<input type="number" id="rws" value="5" min="0" step="any"></label><label>উপরে বাদ (%)<input type="number" id="mt" value="19" min="0" step="any"></label><label>নিচে বাদ (%)<input type="number" id="mb" value="14" min="0" step="any"></label><label>বামে বাদ (%)<input type="number" id="ml" value="8" min="0" step="any"></label><label>ডানে বাদ (%)<input type="number" id="mr" value="8" min="0" step="any"></label><label>কত নম্বর পৃষ্ঠা থেকে<input type="number" id="p1" value="1" min="0" step="any"></label><label>কত নম্বর পৃষ্ঠা পর্যন্ত<input type="number" id="p2" value="1" min="0" step="any"></label></div><canvas id="pv"></canvas></div>
+<div class="row"><label class="grow">১. ভোটার তালিকা (PDF, Excel বা CSV)<input type="file" id="file" accept=".pdf,.xlsx,.xls,.csv"></label><label class="bwl"><input type="checkbox" id="bw">সাদা-কালো</label></div>
+<div id="pdfbox" hidden><canvas id="pv"></canvas></div>
 <div class="g" id="map"></div>
 </div>
 <div class="box g">
-<label>উপরের লেখা<input id="inv" value="আল্লাহ সর্বশক্তিমান"></label>
-<label>প্রধান শিরোনাম<input id="election" value="আসন্ন স্থানীয় সরকার নির্বাচন"></label>
-<label>দ্বিতীয় শিরোনাম<input id="sub" value="ইউনিয়ন পরিষদ নির্বাচন"></label>
-<label>নামের আগের উপাধি<input id="title" value="জননেতা"></label>
+<label>নির্বাচনের নাম<input id="election" value="আসন্ন স্থানীয় সরকার নির্বাচন"></label>
 <label>প্রার্থীর নাম<input id="cand"></label>
-<label>পদ / ওয়ার্ড<input id="post" value="সাধারণ সদস্য পদপ্রার্থী"></label>
-<label>মার্কা / প্রতীকের নাম<input id="symname" placeholder="লণ্ঠন"></label>
+<label>ইউনিয়নের নাম<input id="union"></label>
+<label>পদ / ওয়ার্ড<input id="post" value="চেয়ারম্যান পদপ্রার্থী"></label>
+<label>মার্কা / প্রতীকের নাম<input id="symname" value="গোলাপফুল"></label>
+<label>স্লোগান<input id="slogan" value="সৎ, যোগ্য ও জনবান্ধব প্রার্থীকে জয়যুক্ত করুন"></label>
 <label>প্রার্থীর ছবি<input type="file" id="photo" accept="image/*"></label>
 <label>প্রতীকের ছবি<input type="file" id="symbol" accept="image/*"></label>
-<label>ভোট কেন্দ্র (তালিকায় না থাকলে)<input id="centre"></label>
-<label>ভোটের তারিখ<input id="when" placeholder="21/01/2027"></label>
-<label class="x">কত নম্বর সারি থেকে<input type="number" id="from" value="1" min="1"></label>
-<label class="x">কত নম্বর সারি পর্যন্ত<input type="number" id="to" min="1"></label>
-<label><input type="checkbox" id="bw">সাদা-কালো</label>
-</div>
-<div class="box g">
-<label>খালি স্লিপ কত পৃষ্ঠা (প্রতি পৃষ্ঠায় ৪টি)<input type="number" id="bp" value="1" min="1" max="100"></label>
-<div><button id="blank">খালি স্লিপ তৈরি করুন</button></div>
+<label>ভোট কেন্দ্র<input id="centre"></label>
+<div class="row2"><label>ভোটের তারিখ<input id="when" placeholder="21/01/2027"></label><label>প্রতি পাতায় কয়টি স্লিপ<input type="number" id="per" value="4" min="1" max="16"></label><div class="blankbox"><strong>খালি স্লিপ (যদি লাগে)</strong><div class="brow"><input type="number" id="bp" value="1" min="1" max="1000" aria-label="খালি স্লিপের পৃষ্ঠা সংখ্যা"></div></div></div>
 </div>
 <button id="make">স্লিপ তৈরি করুন</button><button id="print">প্রিন্ট / PDF সেভ</button>
 <p id="msg" role="status"></p>
@@ -87,7 +95,8 @@ button{font:inherit;font-weight:700;border:0;border-radius:99px;padding:10px 22p
 <script>
 const $=id=>document.getElementById(id);
 const F=[['sl','ক্রমিক',/ক্রমিক|serial|^sl/i],['name','ভোটারের নাম',/^(ভোটারের )?নাম|^(voter )?name/i],['no','ভোটার নম্বর',/ভোটার ?(নং|নম্বর)|voter ?(no|id)|nid/i],['father','পিতা/স্বামী',/পিতা|স্বামী|father|husband/i],['mother','মাতা',/মাতা|mother/i],['dob','জন্ম তারিখ',/জন্ম|birth|dob/i],['addr','ঠিকানা',/ঠিকানা|গ্রাম|address/i],['area','ভোটার এলাকা',/এলাকা|area/i],['ctr','ভোটকেন্দ্র',/কেন্দ্র|cent/i]];
-let head=[],rows=[],img={},pdf=null;
+const ROSE='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M50 60Q47 80 52 98" stroke="#2e7d32" stroke-width="4" fill="none"/><path d="M49 79Q30 64 14 74Q30 92 49 79zM51 86Q68 70 87 78Q72 98 51 86z" fill="#43a047" stroke="#1b5e20" stroke-width="1"/><ellipse cx="50" cy="19" rx="17" ry="16" fill="#c8102e" stroke="#7f0d1d" stroke-width="1" transform="rotate(0 50 36)"/><ellipse cx="50" cy="19" rx="17" ry="16" fill="#c8102e" stroke="#7f0d1d" stroke-width="1" transform="rotate(60 50 36)"/><ellipse cx="50" cy="19" rx="17" ry="16" fill="#c8102e" stroke="#7f0d1d" stroke-width="1" transform="rotate(120 50 36)"/><ellipse cx="50" cy="19" rx="17" ry="16" fill="#c8102e" stroke="#7f0d1d" stroke-width="1" transform="rotate(180 50 36)"/><ellipse cx="50" cy="19" rx="17" ry="16" fill="#c8102e" stroke="#7f0d1d" stroke-width="1" transform="rotate(240 50 36)"/><ellipse cx="50" cy="19" rx="17" ry="16" fill="#c8102e" stroke="#7f0d1d" stroke-width="1" transform="rotate(300 50 36)"/><ellipse cx="50" cy="27" rx="13" ry="12" fill="#e11d3a" stroke="#7f0d1d" stroke-width="1" transform="rotate(36 50 36)"/><ellipse cx="50" cy="27" rx="13" ry="12" fill="#e11d3a" stroke="#7f0d1d" stroke-width="1" transform="rotate(108 50 36)"/><ellipse cx="50" cy="27" rx="13" ry="12" fill="#e11d3a" stroke="#7f0d1d" stroke-width="1" transform="rotate(180 50 36)"/><ellipse cx="50" cy="27" rx="13" ry="12" fill="#e11d3a" stroke="#7f0d1d" stroke-width="1" transform="rotate(252 50 36)"/><ellipse cx="50" cy="27" rx="13" ry="12" fill="#e11d3a" stroke="#7f0d1d" stroke-width="1" transform="rotate(324 50 36)"/><ellipse cx="50" cy="33" rx="10" ry="9" fill="#f0435a" stroke="#7f0d1d" stroke-width="1" transform="rotate(0 50 36)"/><ellipse cx="50" cy="33" rx="10" ry="9" fill="#f0435a" stroke="#7f0d1d" stroke-width="1" transform="rotate(90 50 36)"/><ellipse cx="50" cy="33" rx="10" ry="9" fill="#f0435a" stroke="#7f0d1d" stroke-width="1" transform="rotate(180 50 36)"/><ellipse cx="50" cy="33" rx="10" ry="9" fill="#f0435a" stroke="#7f0d1d" stroke-width="1" transform="rotate(270 50 36)"/><circle cx="50" cy="36" r="9" fill="#d61a35"/><path d="M45 37c0-7 11-8 11 0c0 5-8 6-8 1c0-3 4-3 4 0" fill="none" stroke="#7f0d1d" stroke-width="1.6"/></svg>`);
+let head=[],rows=[],img={symbol:ROSE},pdf=null;
 pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 function mode(isPdf){
   $('pdfbox').hidden=!isPdf;if(!isPdf)pdf=null;
@@ -127,20 +136,15 @@ function detect(d,W,H){
   return boxes.sort((p,q)=>Math.abs(p[1]-q[1])>H*.03?p[1]-q[1]:p[0]-q[0]);
 }
 function grid(c){
-  if($('auto').checked)return detect(c.getContext('2d').getImageData(0,0,c.width,c.height).data,c.width,c.height);
-  const n=id=>Math.max(0,+$(id).value||0),x=c.width*n('ml')/100,y=c.height*n('mt')/100,C=Math.max(1,Math.round(n('cols'))),R=Math.max(1,Math.round(n('rws')));
-  const w=(c.width-x-c.width*n('mr')/100)/C,h=(c.height-y-c.height*n('mb')/100)/R,a=[];
-  for(let r=0;r<R;r++)for(let k=0;k<C;k++)a.push([x+k*w,y+r*h,w,h]);
-  return a;
+  return detect(c.getContext('2d').getImageData(0,0,c.width,c.height).data,c.width,c.height);
 }
 async function preview(){
   if(!pdf)return;
-  const src=await page(Math.min(pdf.numPages,Math.max(1,+$('p1').value||1))),v=$('pv'),g=v.getContext('2d');
+  const src=await page(Math.min(3,pdf.numPages)),v=$('pv'),g=v.getContext('2d');
   v.width=src.width;v.height=src.height;g.drawImage(src,0,0);
   g.strokeStyle='red';g.lineWidth=4;const bx=grid(src);bx.forEach(b=>g.strokeRect(...b));
-  $('msg').textContent=bx.length?`এই পৃষ্ঠায় ${bx.length}টি ঘর পাওয়া গেছে।`:'এই পৃষ্ঠায় কোনো ঘর পাওয়া যায়নি। অন্য পৃষ্ঠা দিন, অথবা স্বয়ংক্রিয় টিক তুলে দিন।';
+  $('msg').textContent=bx.length?`এই পৃষ্ঠায় ${bx.length}টি ঘর পাওয়া গেছে।`:'এই পৃষ্ঠায় কোনো ঘর পাওয়া যায়নি।';
 }
-for(const id of ['auto','cols','rws','mt','mb','ml','mr','p1'])$(id).onchange=preview;
 function crop(c,[x,y,w,h]){
   const o=document.createElement('canvas');o.width=w;o.height=h;
   const g=o.getContext('2d');g.drawImage(c,x,y,w,h,0,0,o.width,o.height);
@@ -148,29 +152,31 @@ function crop(c,[x,y,w,h]){
   let dark=0;for(let k=0;k<d.length;k+=4)if(d[k]<160)dark++;
   return dark/(d.length/4)<.005?null:o.toDataURL('image/jpeg',.85);
 }
-function slip(body,ctr){
-  const v=id=>esc($(id).value);
+function slip(body,ctr,demo){
+  const raw=id=>$(id).value||(demo&&demo[id])||'',v=id=>esc(raw(id));
+  const pic=k=>img[k]||(demo&&demo[k]);
   const c=ctr===undefined?v('centre'):ctr;
-  const foot=[v('when')?`ভোটের তারিখ: ${v('when')}`:'',c?`ভোটকেন্দ্র: ${c}`:''].filter(Boolean).map(x=>`<span>${x}</span>`).join('');
-  return `<div class="slip"><div class="card"><div class="top">${v('inv')?`<div class="inv"><span class="pill">${v('inv')}</span></div>`:''}<div class="h1">${v('election')}</div><div class="h2">${v('sub')}</div>${v('post')?`<div class="post">${v('post')}</div>`:''}<div class="ttl">${v('title')}</div>${v('cand')?`<div class="nm">${v('cand')}</div>`:''}${img.photo?`<img class="ph" src="${img.photo}" alt="">`:''}${v('symname')?`<div class="vote">${v('symname')} মার্কায়<br>ভোট দিন</div>`:''}${img.symbol?`<img class="sy" src="${img.symbol}" alt="">`:''}<div class="lbl"><span class="pill">ভোটারের তথ্য</span></div></div><div class="info">${body}</div><div class="ft">${foot}</div></div></div>`;
+  const vis=t=>String(t).replace(/[\u0981-\u0983\u09BC\u09BE-\u09CD\u09D7]/g,'').length||1;
+  const fs=(t,w,max)=>`style="font-size:${Math.max(6.5,Math.min(max,+(4.6*w/vis(t)).toFixed(1)))}pt"`;
+  const sym=raw('symname');
+  return `<div class="slip"><div class="card"><div class="top"><div class="hd"><div class="god">আল্লাহ সর্বশক্তিমান</div>${raw('election')?`<div class="h1" ${fs(raw('election'),90,20)}>${v('election')}</div>`:''}${raw('union')?`<div class="h2" ${fs(raw('union'),88,18)}>${v('union')}</div>`:''}${raw('post')?`<div class="pb"><span ${fs(raw('post'),50,12.5)}>${v('post')}</span></div>`:''}</div>${pic('photo')?`<img class="ph" src="${pic('photo')}" alt="">`:''}<div class="rt">${raw('slogan')?`<div class="slg">${v('slogan')}</div>`:''}${raw('cand')?`<div class="nm" ${fs(raw('cand'),47,13)}>${v('cand')}</div>`:''}<div class="mk">${sym?`<div class="mt" ${fs(sym+' মার্কায়',26,14)}>${v('symname')} মার্কায়<br>ভোট দিন</div>`:''}${pic('symbol')?`<img class="sy" src="${pic('symbol')}" alt="">`:''}</div></div><div class="vt">ভোটারের তথ্য</div></div><div class="vi">${body}</div>${raw('when')||c?`<div class="bar">${raw('when')?`<div>ভোটের তারিখ: ${v('when')}</div>`:''}${c?`<div>ভোটকেন্দ্র: ${c}</div>`:''}</div>`:''}</div></div>`;
 }
 function lines(get,blank){
   const one=(k,t)=>{const x=get(k);return x?`${t}: <strong>${x}</strong>`:blank?`${t}: <i></i>`:''};
   const first=[one('sl','ক্র. নং'),one('no','ভোটার নং')].filter(Boolean).join(blank?'':' | ');
   return [first,...[['name','নাম'],['father','পিতা'],['mother','মাতা'],['dob','জন্ম তারিখ'],['addr','ঠিকানা'],['area','ভোটার এলাকা']].map(f=>one(...f))].filter(Boolean).map(x=>`<div>${x}</div>`).join('');
 }
+const perPage=()=>Math.min(16,Math.max(1,Math.round(+$('per').value)||4));
+const layout=per=>{let b=null;for(let c=1;c<=6;c++){const r=Math.ceil(per/c),z=Math.min(1,194/(c*97),280/(r*140));if(!b||z>b.z+1e-9)b={c,r,z}}return b};
 function show(slips){
-  let h='';for(let i=0;i<slips.length;i+=4)h+=`<div class="sheet">${slips.slice(i,i+4).join('')}</div>`;
+  const per=perPage(),L=layout(per);
+  let h='';for(let i=0;i<slips.length;i+=per)h+=`<div class="sheet" style="width:${L.c*97}mm;height:${L.r*140}mm;grid-template-columns:repeat(${L.c},97mm);grid-template-rows:repeat(${L.r},140mm);zoom:${L.z}">${slips.slice(i,i+per).join('')}</div>`;
   $('out').className=$('bw').checked?'bw':'';$('out').innerHTML=h;
-  $('out').querySelectorAll('.h1,.h2,.post,.nm,.vote').forEach(e=>{
-    let f=parseFloat(getComputedStyle(e).fontSize);
-    while(e.scrollWidth>e.clientWidth&&f>7)e.style.fontSize=--f+'px';
-  });
 }
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function load(data){
   data=data.filter(r=>r.some(c=>String(c??'').trim()));
-  head=data.shift()||[];rows=data;$('to').value=rows.length;$('from').value=1;$('out').innerHTML='';
+  head=data.shift()||[];rows=data;$('out').innerHTML='';
   $('map').innerHTML=F.map(([k,t,re])=>{const hit=head.findIndex(h=>re.test(String(h).trim()));return `<label>${t} কলাম<select id="c_${k}"><option value="-1">বাদ দিন</option>${head.map((h,i)=>`<option value="${i}"${i===hit?' selected':''}>${esc(h)}</option>`).join('')}</select></label>`}).join('');
   $('msg').textContent=rows.length+' জন ভোটার পাওয়া গেছে। কলামগুলো মিলিয়ে দেখুন।';
 }
@@ -181,7 +187,6 @@ $('file').onchange=async e=>{
     if(/\.pdf$/i.test(f.name)){
       mode(true);
       pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer(),isEvalSupported:false}).promise;
-      $('p1').value=Math.min(3,pdf.numPages);$('p2').value=pdf.numPages;
       await preview();return;
     }
     mode(false);
@@ -192,14 +197,14 @@ $('file').onchange=async e=>{
   }catch(err){$('msg').textContent='ফাইলটি পড়া যায়নি। PDF, Excel বা CSV ফাইল দিন।'}
 };
 for(const id of ['photo','symbol'])$(id).onchange=async e=>{
-  const f=e.target.files[0];if(!f){delete img[id];return}
-  const b=await createImageBitmap(f),s=Math.min(1,900/Math.max(b.width,b.height)),c=document.createElement('canvas');
+  const f=e.target.files[0];if(!f){if(id==='symbol')img.symbol=ROSE;else delete img[id];return}
+  const b=await createImageBitmap(f),s=Math.min(1,400/Math.max(b.width,b.height)),c=document.createElement('canvas');
   c.width=b.width*s;c.height=b.height*s;c.getContext('2d').drawImage(b,0,0,c.width,c.height);
   img[id]=c.toDataURL('image/png');
 };
 $('make').onclick=async()=>{
   if(pdf){
-    const a=Math.max(1,+$('p1').value||1),z=Math.min(pdf.numPages,+$('p2').value||pdf.numPages,a+59),slips=[];
+    const a=Math.min(3,pdf.numPages),z=pdf.numPages,slips=[];
     $('make').disabled=true;
     try{
       for(let n=a;n<=z;n++){
@@ -208,24 +213,36 @@ $('make').onclick=async()=>{
         for(const b of grid(c)){const u=crop(c,b);if(u)slips.push(slip(`<img class="cell" src="${u}" alt="">`))}
       }
       show(slips);
-      $('msg').textContent=`PDF পৃষ্ঠা ${a} থেকে ${z}: ${slips.length}টি স্লিপ।`+(z<+$('p2').value&&z<pdf.numPages?` একবারে ৬০ পৃষ্ঠা; পরের বার ${z+1} থেকে শুরু করুন।`:'');
-    }catch(err){$('msg').textContent='স্লিপ তৈরি করা যায়নি। কম পৃষ্ঠা দিয়ে আবার চেষ্টা করুন।'}
+      $('msg').textContent=`PDF পৃষ্ঠা ${a} থেকে ${z}: ${slips.length}টি স্লিপ।`;
+    }catch(err){$('msg').textContent='স্লিপ তৈরি করা যায়নি। ছোট ফাইল দিয়ে আবার চেষ্টা করুন।'}
     $('make').disabled=false;return;
   }
   if(!rows.length){$('msg').textContent='আগে ভোটার তালিকা দিন।';return}
-  const a=Math.max(1,+$('from').value||1),z=Math.min(rows.length,+$('to').value||rows.length,a+999);
-  const slips=rows.slice(a-1,z).map(r=>{
+  const slips=rows.map(r=>{
     const get=k=>{const i=+$('c_'+k).value;return i<0?'':esc(r[i])};
     return slip(lines(get),get('ctr')||undefined);
   });
   show(slips);
-  $('msg').textContent=`সারি ${a} থেকে ${z}: ${slips.length}টি স্লিপ, ${Math.ceil(slips.length/4)} পৃষ্ঠা।`+(z<rows.length?' একবারে সর্বোচ্চ ১০০০টি; বাকিগুলো পরের ধাপে তৈরি করুন।':'');
+  $('msg').textContent=`${slips.length}টি স্লিপ, ${Math.ceil(slips.length/perPage())} পৃষ্ঠা।`;
 };
-$('blank').onclick=()=>{
-  const n=Math.min(100,Math.max(1,Math.round(+$('bp').value)||1));
-  show(Array(n*4).fill(slip(lines(()=>'',true))));
-  $('msg').textContent=`${n*4}টি খালি স্লিপ, ${n} পৃষ্ঠা।`;
+if($('blank'))$('blank').onclick=()=>{
+  const n=Math.min(1000,Math.max(1,Math.round(+$('bp').value)||1));
+  show(Array(n*perPage()).fill(slip(lines(()=>'',true))));
+  $('msg').textContent=`${n*perPage()}টি খালি স্লিপ, ${n} পৃষ্ঠা।`;
 };
+const svg=x=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">${x}</svg>`);
+const MAN='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 690"><rect width="600" height="690" fill="#cfe3f2"/><circle cx="300" cy="330" r="250" fill="#e3f0fa"/><g transform="translate(-244 -135) scale(1.6)"><path d="M305 250 L305 300 Q340 330 375 300 L375 250 Z" fill="#c48e6a"/><path d="M305 262 Q340 292 375 262 L375 282 Q340 310 305 282 Z" fill="#a8744f" opacity=".55"/><path d="M170 380 Q178 325 250 308 L305 296 Q340 330 375 296 L430 308 Q502 325 510 380 L470 560 L210 560 Z" fill="#1f3a5f"/><path d="M240 382 Q300 424 340 394 M440 382 Q380 424 340 394 M340 394 L340 470" fill="none" stroke="#3b5f91" stroke-width="3" stroke-linecap="round"/><path d="M250 312 Q300 336 340 330 Q380 336 430 312" fill="none" stroke="#2c4f80" stroke-width="5" stroke-linecap="round" opacity=".6"/><path d="M305 296 Q340 332 375 296" fill="none" stroke="#162b47" stroke-width="3"/><g><path d="M112 447 Q92 510 126 560 L204 560 Q218 500 180 462 Z" fill="#d9a07a"/><path d="M120 486 Q142 458 172 480" fill="none" stroke="#b97f5c" stroke-width="3.5" stroke-linecap="round"/><path d="M118 520 Q150 506 196 520" fill="none" stroke="#b97f5c" stroke-width="3" stroke-linecap="round" opacity=".7"/><path d="M168 372 Q118 388 108 447 L180 462 Q186 418 222 374 Z" fill="#27497a" stroke="#162b47" stroke-width="1.5"/></g><g transform="translate(680 0) scale(-1 1)"><path d="M112 447 Q92 510 126 560 L204 560 Q218 500 180 462 Z" fill="#d9a07a"/><path d="M120 486 Q142 458 172 480" fill="none" stroke="#b97f5c" stroke-width="3.5" stroke-linecap="round"/><path d="M118 520 Q150 506 196 520" fill="none" stroke="#b97f5c" stroke-width="3" stroke-linecap="round" opacity=".7"/><path d="M168 372 Q118 388 108 447 L180 462 Q186 418 222 374 Z" fill="#27497a" stroke="#162b47" stroke-width="1.5"/></g><ellipse cx="288" cy="212" rx="8" ry="14" fill="#c48e6a"/><ellipse cx="392" cy="212" rx="8" ry="14" fill="#c48e6a"/><ellipse cx="340" cy="205" rx="52" ry="62" fill="#d9a07a"/><path d="M292 215 Q300 262 340 270 Q380 262 388 215" fill="none" stroke="#c48e6a" stroke-width="3" opacity=".6"/><path d="M288 198 Q284 132 340 128 Q396 132 392 198 Q382 160 340 158 Q298 160 288 198 Z" fill="#2b2118"/><path d="M310 140 Q340 128 372 142" fill="none" stroke="#4a3a2c" stroke-width="4" stroke-linecap="round"/><path d="M290 216 Q296 276 340 284 Q384 276 390 215 Q382 248 340 250 Q298 248 290 216 Z" fill="#2b2118"/><path d="M322 262 Q340 273 358 262" fill="none" stroke="#f4d9c6" stroke-width="3" stroke-linecap="round"/><ellipse cx="320" cy="205" rx="5.5" ry="6.5" fill="#2b2118"/><ellipse cx="360" cy="205" rx="5.5" ry="6.5" fill="#2b2118"/><circle cx="322" cy="203" r="1.6" fill="#fff"/><circle cx="362" cy="203" r="1.6" fill="#fff"/><path d="M308 191 Q320 185 333 190 M347 190 Q360 185 372 191" fill="none" stroke="#2b2118" stroke-width="3.2" stroke-linecap="round"/><path d="M340 210 Q333 228 342 232" fill="none" stroke="#b97f5c" stroke-width="2.5" stroke-linecap="round"/></g></svg>`);
+const DEMO={cand:'নমুনা চৌধুরী',union:'নমুনাপুর ইউনিয়ন পরিষদ',symname:'গোলাপফুল',
+  photo:MAN,
+  symbol:ROSE};
+const SAMPLE={sl:'০০১',no:'০০০০০০০০০০০০',name:'নমুনা ভোটার',father:'নমুনা পিতা',mother:'নমুনা মাতা',dob:'০১/০১/১৯৯০',addr:'গ্রাম, ডাকঘর, উপজেলা, জেলা',area:'এলাকার নাম, ওয়ার্ড নং, ইউনিয়ন'};
+const demo=()=>{
+  const bw=$('bw').checked;$('demo').classList.toggle('bw',bw);$('out').classList.toggle('bw',bw);
+  $('demo').innerHTML=slip(lines(k=>SAMPLE[k]),undefined,DEMO);
+};
+document.querySelector('.ui').addEventListener('input',demo);
+document.querySelector('.ui').addEventListener('change',()=>setTimeout(demo,500));
+demo();
 $('print').onclick=()=>$('out').innerHTML?print():$('msg').textContent='আগে স্লিপ তৈরি করুন।';
 </script>
 </body>
