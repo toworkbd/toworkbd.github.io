@@ -19,19 +19,25 @@ b{display:block;font-size:20px}
 .note ul{margin:0;padding-left:20px}
 .note li{margin:3px 0}
 main>h1,main>p{text-align:center}
-.g a img{display:block;width:100%!important;height:auto!important;aspect-ratio:4/5;object-fit:contain;object-position:center;background:#fff;border:1px solid #cbd5e1;border-radius:6px}
-.g a:nth-of-type(3) img{padding:10px 26px}
+.g a img{display:block;width:100%!important;height:auto!important;aspect-ratio:7/5;object-fit:contain;object-position:center;background:#fff;border:1px solid #cbd5e1;border-radius:6px}
 .g{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));max-width:580px;margin:auto}
 .g>a,.g>.soon{padding:10px}
-.g a:nth-of-type(3) img{padding:8px 20px}
 .note{max-width:580px;margin:22px auto 0}
 .soon{background:#fff;border-radius:14px;border-top:8px solid;padding:18px;color:#5b6478}
-.soon span{display:flex;flex-direction:column;align-items:center;justify-content:center;aspect-ratio:4/5;border:2px dashed #cbd5e1;border-radius:6px;font-weight:700}
+.soon span{display:flex;flex-direction:column;align-items:center;justify-content:center;aspect-ratio:7/5;border:2px dashed #cbd5e1;border-radius:6px;font-weight:700}
 .soon b{color:#0f172a}
+.mq{position:sticky;top:0;z-index:60;background:#C2D7EC;margin:0 0 10px;overflow:hidden;white-space:nowrap;padding:5px 0;color:#c81e1e;font-weight:700;font-size:20px}
+.mq span{display:inline-block;padding-left:100%;animation:mq 26s linear infinite}
+.mq:hover span{animation-play-state:paused}
+.mq a{display:inline;background:none;border:0;padding:0;border-radius:0}
+.mq a:hover,.mq a:focus-visible{outline:none;text-decoration:underline!important}
+@keyframes mq{to{transform:translateX(-100%)}}
+@media (max-width:700px){.mq{font-size:17px}}
 </style>
 </head>
 <body>
 <main>
+<div class="mq"><span><a href="https://chromewebstore.google.com/detail/all-job-form-auto-filler/mimopbkpobmlnfilfhlclpeiediabpeg" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">সকল চাকুরির আবেদন ১ক্লিকে ১ মিনিটে করুন..........</a><i style="display:inline-block;width:200px"></i><a href="https://chat.whatsapp.com/DbxIYNaLkVB821ZOYpOAbb" target="_blank" rel="noopener" style="color:#1d4ed8;text-decoration:none">আমাদের WhatsApp গ্রুপে Join করুন....</a></span></div>
 <h1>ভোটার স্লিপ তৈরি</h1>
 <p>পছন্দের ডিজাইনটি বেছে নিন।</p>
 <div class="g">
