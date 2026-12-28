@@ -1743,5 +1743,40 @@ document.addEventListener('DOMContentLoaded', init);
   } else { load(); }
 })();
 </script>
+<script id="drop-upload">
+/* drag a saved Main File onto an "Upload File" button */
+(function () {
+  var BTN = '#btn-restore, #upFile, #p_up';
+  function hasFile(e) { return !!e.dataTransfer && [].indexOf.call(e.dataTransfer.types, 'Files') > -1; }
+  var lit = null;
+  function light(b) {
+    if (lit === b) return;
+    if (lit) { lit.style.outline = ''; lit.style.outlineOffset = ''; }
+    lit = b;
+    if (b) { b.style.outline = '3px dashed #fbbf24'; b.style.outlineOffset = '2px'; }
+  }
+  function btnOf(e) { return e.target.closest ? e.target.closest(BTN) : null; }
+  document.addEventListener('dragover', function (e) {
+    if (!hasFile(e)) return;
+    var b = btnOf(e);
+    light(b);
+    if (!b && (e.defaultPrevented || e.target.type === 'file')) return;
+    e.preventDefault();
+    e.dataTransfer.dropEffect = b ? 'copy' : 'none';
+  });
+  document.addEventListener('dragleave', function (e) { if (!e.relatedTarget) light(null); });
+  document.addEventListener('drop', function (e) {
+    light(null);
+    if (!hasFile(e)) return;
+    var b = btnOf(e);
+    if (!b) { if (!e.defaultPrevented && e.target.type !== 'file') e.preventDefault(); return; }
+    e.preventDefault();
+    var input = document.getElementById(b.id === 'btn-restore' ? 'in-restore' : 'i_backup');
+    if (!input || !e.dataTransfer.files.length) return;
+    input.files = e.dataTransfer.files;
+    input.dispatchEvent(new Event('change', { bubbles: true }));
+  });
+})();
+</script>
 </body>
 </html>
