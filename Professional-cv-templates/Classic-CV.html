@@ -136,7 +136,7 @@ body.sorting,body.sorting *{cursor:grabbing!important;user-select:none!important
 .mailing{margin-top:6mm;max-width:130mm}
 .mailing h4{margin:0 0 4px;font-size:16px;font-style:italic;text-decoration:underline}
 .mailing .mail{color:#0000ee}
-.rule{border:0;border-top:2px solid #000;margin:9mm 0 7mm}
+.rule{border:0;border-top:2px solid #000;margin:3mm 0 5mm}
 .row{display:flex;align-items:stretch;margin:0 0 6mm 6mm}
 .lbl{flex:0 0 37mm;margin-right:2mm;display:flex;align-items:center;justify-content:center;text-align:center;white-space:pre-line;font-style:italic;font-weight:bold;font-size:15px;padding:8px 4px;background:linear-gradient(135deg,#e8f4f8 0%,#a7ccd7 100%);border:1px solid #b9d5de;box-shadow:2px 2px 2px rgba(0,0,0,.15)}
 .body{flex:1;min-width:0}
@@ -980,6 +980,10 @@ function strengthRow() { return t(d.strength) ? row('My\nStrength', el('div', 'j
 function eduRow() {
   var acad = el('div'), n = 0;
   var list = d.edu.slice().reverse();   // newest (highest degree) first on the CV
+  // with a Masters (or equivalent) filled in, drop the blank space between degrees
+  var compact = list.some(function (e) {
+    return /master|kamil|phil|ph\.?\s?d/i.test(t(e.title)) && [e.group, e.result, e.year, e.inst, e.board].some(function (v) { return t(v); });
+  });
   function block(e, template) {
     var c = eduType(e.title);
     var rows = [[c.subj, e.group, 0], ['Result', e.result, 1], [c.pass, e.year, 0], ['Institution', e.inst, 0], [c.board, e.board, 0]];
@@ -1000,7 +1004,7 @@ function eduRow() {
       g.appendChild(vv);
     });
     if (!any) return;
-    if (n++ > 0) acad.appendChild(el('div', 'gap'));
+    if (n++ > 0 && !compact) acad.appendChild(el('div', 'gap'));
     acad.appendChild(el('h5', null, t(e.title) || 'Education'));
     acad.appendChild(g);
   }
